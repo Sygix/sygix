@@ -38,7 +38,7 @@ export default function Form() {
 
   return (
     <>
-      <div className='mx-auto my-2 ml-5 max-w-md rounded-md bg-primary-500 p-5 shadow-sm'>
+      <div className='mx-auto my-2 ml-5 max-w-md rounded-md bg-primary-500 p-5 shadow-lg'>
         <div className='text-center'>
           <h1 className='my-3 text-3xl font-semibold text-gray-200'>
             Contact Me
