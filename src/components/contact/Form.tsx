@@ -20,22 +20,34 @@ export default function Form(props: { openWidget: () => void }) {
   });
 
   // get functions to build form with useForm() hook
-  const { register, handleSubmit, formState } = useForm({
+  const { register, handleSubmit, formState, setError, trigger } = useForm({
     mode: 'onChange',
     resolver: yupResolver(validationSchema),
   });
   const { errors } = formState;
   const [fetchStatus, setFetchStatus] = useState(0);
 
-  function onSubmit(data: FieldValues) {
-    fetch('/api/contact', {
+  async function onSubmit(data: FieldValues) {
+    await fetch('/api/contact', {
       method: 'post',
       body: JSON.stringify(data),
     })
       .then((r) => {
+        if (r.status != 200) {
+          setError('serverError', {
+            type: 'manual',
+            message: r.statusText,
+          });
+          trigger();
+        }
         setFetchStatus(r.status);
       })
       .catch(() => {
+        setError('serverError', {
+          type: 'manual',
+          message: 'An error happened, please try again later...',
+        });
+        trigger();
         setFetchStatus(500);
       });
   }
@@ -93,8 +105,13 @@ export default function Form(props: { openWidget: () => void }) {
           </div>
           <div className='mb-6'>
             <button
+              disabled={
+                !formState.isDirty ||
+                !formState.isValid ||
+                formState.isSubmitSuccessful
+              }
               type='submit'
-              className='ease w-full rounded-md bg-primary-600 px-3 py-4 text-white transition duration-300 hover:bg-primary-700 focus:bg-primary-700 focus:outline-none'
+              className='ease w-full rounded-md bg-primary-600 px-3 py-4 text-white transition duration-300 hover:bg-primary-700 focus:bg-primary-700 focus:outline-none disabled:bg-gray-400'
             >
               Send Message
             </button>
