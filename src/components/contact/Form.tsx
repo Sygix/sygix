@@ -5,7 +5,7 @@ import * as Yup from 'yup';
 
 import styles from './Form.module.css';
 
-export default function Form() {
+export default function Form(props: { openWidget: () => void }) {
   // form validation rules
   const validationSchema = Yup.object().shape({
     fullName: Yup.string()
@@ -20,82 +20,103 @@ export default function Form() {
   });
 
   // get functions to build form with useForm() hook
-  const { register, handleSubmit, formState } = useForm({
+  const { register, handleSubmit, formState, setError, trigger } = useForm({
     mode: 'onChange',
     resolver: yupResolver(validationSchema),
   });
   const { errors } = formState;
   const [fetchStatus, setFetchStatus] = useState(0);
 
-  function onSubmit(data: FieldValues) {
-    fetch('/api/contact', {
+  async function onSubmit(data: FieldValues) {
+    await fetch('/api/contact', {
       method: 'post',
       body: JSON.stringify(data),
-    }).then((r) => {
-      setFetchStatus(r.status);
-    });
+    })
+      .then((r) => {
+        if (r.status != 200) {
+          setError('serverError', {
+            type: 'manual',
+            message: r.statusText,
+          });
+          trigger();
+        }
+        setFetchStatus(r.status);
+      })
+      .catch(() => {
+        setError('serverError', {
+          type: 'manual',
+          message: 'An error happened, please try again later...',
+        });
+        trigger();
+        setFetchStatus(500);
+      });
   }
 
   return (
-    <>
-      <div className='mx-auto my-2 ml-5 max-w-md rounded-md bg-primary-500 p-5 shadow-sm'>
-        <div className='text-center'>
-          <h1 className='my-3 text-3xl font-semibold text-gray-200'>
-            Contact Me
-          </h1>
-          <p className='text-gray-200'>
-            Fill up the form below to send me a message.
-          </p>
-        </div>
-        <div className='m-7'>
-          <form onSubmit={handleSubmit(onSubmit)}>
-            <div className='mb-6'>
-              <label htmlFor='fullName' className={styles.label}>
-                Full Name
-              </label>
-              <input
-                type='text'
-                placeholder='John Doe'
-                required
-                {...register('fullName')}
-                className={styles.input}
-              />
-              <p className={styles.errorMessage}>{errors.fullName?.message}</p>
-            </div>
-            <div className='mb-6'>
-              <label htmlFor='email' className={styles.label}>
-                Email
-              </label>
-              <input
-                type='text'
-                placeholder='you@gmail.com'
-                required
-                {...register('email')}
-                className={styles.input}
-              />
-              <p className={styles.errorMessage}>{errors.email?.message}</p>
-            </div>
-            <div className='mb-6'>
-              <label htmlFor='message' className={styles.label}>
-                Your Message
-              </label>
-              <textarea
-                rows={5}
-                placeholder='Your Message'
-                required
-                {...register('message')}
-                className={styles.input}
-              />
-              <p className={styles.errorMessage}>{errors.message?.message}</p>
-            </div>
-            <div className='mb-6'>
-              <button
-                type='submit'
-                className='ease w-full rounded-md bg-primary-600 px-3 py-4 text-white transition duration-300 hover:bg-primary-700 focus:bg-primary-700 focus:outline-none'
-              >
-                Send Message
-              </button>
-            </div>
+    <div className='fixed top-0 left-0 z-50 h-full w-screen overflow-auto bg-primary-500 p-5 sm:static sm:my-2 sm:h-auto sm:w-auto sm:rounded-md sm:shadow-lg'>
+      <div className='text-center'>
+        <h1 className='my-3 text-3xl font-semibold text-gray-200'>
+          Contact Me
+        </h1>
+        <p className='text-gray-200'>
+          Fill up the form below to send me a message.
+        </p>
+      </div>
+      <div className='m-7'>
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <div className='mb-6'>
+            <label htmlFor='fullName' className={styles.label}>
+              Full Name
+            </label>
+            <input
+              type='text'
+              placeholder='John Doe'
+              required
+              {...register('fullName')}
+              className={styles.input}
+            />
+            <p className={styles.errorMessage}>{errors.fullName?.message}</p>
+          </div>
+          <div className='mb-6'>
+            <label htmlFor='email' className={styles.label}>
+              Email
+            </label>
+            <input
+              type='text'
+              placeholder='you@gmail.com'
+              required
+              {...register('email')}
+              className={styles.input}
+            />
+            <p className={styles.errorMessage}>{errors.email?.message}</p>
+          </div>
+          <div className='mb-6'>
+            <label htmlFor='message' className={styles.label}>
+              Your Message
+            </label>
+            <textarea
+              rows={5}
+              placeholder='Your Message'
+              required
+              {...register('message')}
+              className={styles.input}
+            />
+            <p className={styles.errorMessage}>{errors.message?.message}</p>
+          </div>
+          <div className='mb-6'>
+            <button
+              disabled={
+                !formState.isDirty ||
+                !formState.isValid ||
+                formState.isSubmitSuccessful
+              }
+              type='submit'
+              className='ease w-full rounded-md bg-primary-600 px-3 py-4 text-white transition duration-300 hover:bg-primary-700 focus:bg-primary-700 focus:outline-none disabled:bg-gray-400'
+            >
+              Send Message
+            </button>
+          </div>
+          <div className='mb-6'>
             {fetchStatus === 200 ? (
               <p className='text-center text-green-300'>
                 Your message has been sent successfully.
@@ -111,9 +132,20 @@ export default function Form() {
                 An error happened, please try again later...
               </p>
             )}
-          </form>
-        </div>
+          </div>
+          <div className='mb-6 sm:hidden'>
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                props.openWidget();
+              }}
+              className='ease w-full rounded-md bg-primary-600 px-3 py-4 text-white transition duration-300 hover:bg-primary-700 focus:bg-primary-700 focus:outline-none'
+            >
+              Close
+            </button>
+          </div>
+        </form>
       </div>
-    </>
+    </div>
   );
 }

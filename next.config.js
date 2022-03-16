@@ -31,4 +31,14 @@ module.exports = {
 
     return config;
   },
+
+  async redirects() {
+    return [
+      {
+        source: '/discord',
+        destination: 'https://discord.gg/zgMKGT4',
+        permanent: true
+      }
+    ];
+  }
 };
