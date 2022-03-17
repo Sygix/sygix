@@ -11,12 +11,17 @@ export default function Form(props: { openWidget: () => void }) {
     fullName: Yup.string()
       .required('Full name is required')
       .min(2, 'Your name should be longer than 2 letters')
-      .matches(/^[aA-zZ\s]+$/, 'Only alphabets are allowed'),
+      .max(30, 'Your name is too long')
+      .matches(/^[a-z\s]+$/i, 'Only alphabets are allowed'),
     email: Yup.string().required('Email is required').email('Email is invalid'),
     message: Yup.string()
       .required('Your message is required')
       .min(30, 'Your message is too short')
-      .matches(/^[aA-zZ\s]+$/, 'Only alphabets are allowed'),
+      .max(10000, 'Your message is too long')
+      .matches(
+        /^[a-zÀ-ÖØ-öø-ÿ0-9,.\s]+$/i,
+        'Special characters are not allowed'
+      ),
   });
 
   // get functions to build form with useForm() hook
