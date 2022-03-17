@@ -11,7 +11,9 @@ function WidgetButton() {
       {openContactForm && <Form openWidget={openWidget} />}
       <button
         onClick={openWidget}
-        className='ease flex h-14 w-14 items-center justify-center rounded-full bg-indigo-500 shadow-lg transition duration-300 hover:bg-indigo-600 focus:bg-indigo-600 focus:outline-none'
+        className={`${
+          openContactForm ? '' : 'animate-bounce'
+        } flex h-14 w-14 items-center justify-center rounded-full bg-indigo-500 shadow-lg transition duration-300 hover:bg-indigo-600 focus:bg-indigo-600 focus:outline-none`}
       >
         {openContactForm ? (
           <svg
