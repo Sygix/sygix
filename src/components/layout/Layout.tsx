@@ -12,7 +12,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <>
       <div className={clsxm('flex', style.animatedBgGradient)}>
         <Sidebar></Sidebar>
-        {children}
+        <main className='flex h-screen w-full items-center justify-center overflow-hidden'>
+          {children}
+        </main>
         <WidgetButton />
       </div>
     </>

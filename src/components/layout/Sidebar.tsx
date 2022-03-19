@@ -1,16 +1,45 @@
 import Link from 'next/link';
-import React from 'react';
-import { FaDiscord, FaTelegramPlane } from 'react-icons/fa';
+import React, { useEffect, useRef } from 'react';
+import { FaBars, FaDiscord, FaTelegramPlane } from 'react-icons/fa';
 
 function Sidebar() {
+  const sidebar = useRef(null);
+  const [sidebarState, setSidebarState] = React.useState(false);
+
+  useEffect(() => {
+    if (!sidebarState) return;
+    function handleClick(event: MouseEvent) {
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
+      if (sidebar.current && !sidebar.current.contains(event.target)) {
+        setSidebarState(false);
+      }
+    }
+    window.addEventListener('click', handleClick);
+    return () => window.removeEventListener('click', handleClick);
+  }, [sidebarState]);
+
   return (
     <>
+      <div
+        className={`${sidebarState ? 'hidden' : ''} fixed left-5 top-5 z-40`}
+      >
+        <button
+          onClick={() => setSidebarState(!sidebarState)}
+          className='flex h-14 w-14 items-center justify-center rounded-full bg-indigo-500 shadow-lg transition duration-300 hover:bg-indigo-600 focus:bg-indigo-600 focus:outline-none'
+        >
+          <FaBars className='h-6 w-6 text-white' />
+        </button>
+      </div>
       <aside
-        className='fixed left-0 top-0 h-screen w-64 shadow-lg'
+        ref={sidebar}
+        className={`${
+          !sidebarState ? 'hidden' : ''
+        } absolute left-0 top-0 z-40 h-full min-h-screen w-64 shrink-0 shadow-lg xl:static`}
         aria-label='Sidebar'
       >
-        <div className='flex h-full flex-col justify-between overflow-y-auto bg-primary-500 py-4 px-3'>
-          <div>
+        <div className='flex min-h-screen flex-col justify-between overflow-y-auto bg-primary-500 py-4 px-4'>
+          <nav>
             <p className='p-2 text-center text-white'>
               Sygix - FullStack Developer
             </p>
@@ -33,7 +62,7 @@ function Sidebar() {
                 </Link>
               </li>
             </ul>
-          </div>
+          </nav>
           <div>
             <hr className='my-2' />
             <p className='p-2 text-center text-xs text-white'>

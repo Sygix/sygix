@@ -17,9 +17,9 @@ function WidgetButton() {
         } flex h-14 w-14 items-center justify-center rounded-full bg-indigo-500 shadow-lg transition duration-300 hover:bg-indigo-600 focus:bg-indigo-600 focus:outline-none`}
       >
         {openContactForm ? (
-          <FiX className='absolute h-6 w-6 text-white' />
+          <FiX className='h-6 w-6 text-white' />
         ) : (
-          <FiMessageSquare className='absolute h-6 w-6 text-white' />
+          <FiMessageSquare className='h-6 w-6 text-white' />
         )}
       </button>
     </div>

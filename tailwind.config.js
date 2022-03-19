@@ -59,6 +59,9 @@ module.exports = {
         flicker: 'flicker 3s linear infinite',
         shimmer: 'shimmer 1.3s linear infinite',
       },
+      transitionProperty: {
+        'm-width': 'max-width',
+      },
     },
   },
   plugins: [require('@tailwindcss/forms')],

@@ -11,16 +11,14 @@ export default function HomePage() {
   return (
     <>
       <Seo />
-      <main className='ml-64 flex h-screen w-full items-center justify-center overflow-hidden'>
-        <div className='relative flex h-80 w-80 items-center justify-center'>
-          <Image
-            className={clsxm(style.logo)}
-            layout='fill'
-            src='/images/SygixLogoBW.svg'
-            alt='logo Sygix'
-          />
-        </div>
-      </main>
+      <div className='relative flex h-80 w-80 items-center justify-center'>
+        <Image
+          className={clsxm(style.logo)}
+          layout='fill'
+          src='/images/SygixLogoBW.svg'
+          alt='logo Sygix'
+        />
+      </div>
     </>
   );
 }
