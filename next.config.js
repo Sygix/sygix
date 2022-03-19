@@ -37,8 +37,8 @@ module.exports = {
       {
         source: '/discord',
         destination: 'https://discord.gg/zgMKGT4',
-        permanent: true
-      }
+        permanent: true,
+      },
     ];
-  }
+  },
 };
