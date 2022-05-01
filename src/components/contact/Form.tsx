@@ -33,6 +33,7 @@ export default function Form(props: { openWidget: () => void }) {
   const [fetchStatus, setFetchStatus] = useState(0);
 
   async function onSubmit(data: FieldValues) {
+    setFetchStatus(100);
     await fetch('/api/contact', {
       method: 'post',
       body: JSON.stringify(data),
@@ -122,7 +123,11 @@ export default function Form(props: { openWidget: () => void }) {
             </button>
           </div>
           <div className='mb-6'>
-            {fetchStatus === 200 ? (
+            {fetchStatus === 100 ? (
+              <p className='text-center text-orange-300'>
+                Your message is being sent... Please wait a few seconds.
+              </p>
+            ) : fetchStatus === 200 ? (
               <p className='text-center text-green-300'>
                 Your message has been sent successfully.
               </p>
