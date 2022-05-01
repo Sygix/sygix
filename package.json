@@ -67,5 +67,6 @@
     "src/**/*.{json,css,scss,md}": [
       "prettier -w"
     ]
-  }
+  },
+  "cacheDirectories": [".next/cache"]
 }
