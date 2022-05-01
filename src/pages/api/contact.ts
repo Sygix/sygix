@@ -19,7 +19,7 @@ export default function contact(req: NextApiRequest, res: NextApiResponse) {
         message: string()
           .required()
           .min(30)
-          .matches(/^[aA-zZ\s]+$/),
+          .matches(/^[a-zÀ-ÖØ-öø-ÿ0-9,.\s]+$/i),
       });
 
       bodySchema
