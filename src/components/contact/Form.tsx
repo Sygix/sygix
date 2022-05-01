@@ -124,7 +124,7 @@ export default function Form(props: { openWidget: () => void }) {
           </div>
           <div className='mb-6'>
             {fetchStatus === 100 ? (
-              <p className='text-center text-green-300'>
+              <p className='text-center text-orange-300'>
                 Your message is being sent... Please wait a few seconds.
               </p>
             ) : fetchStatus === 200 ? (
