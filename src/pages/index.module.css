@@ -1,16 +1,7 @@
-.logo {
-  -webkit-animation: Spin 5s linear infinite;
-  animation: Spin 5s linear infinite;
+.project .bg {
+  @apply opacity-0 transition-opacity duration-500;
 }
-@-webkit-keyframes Spin {
-  to {
-    -webkit-transform: rotate(1turn);
-    transform: rotate(1turn);
-  }
-}
-@keyframes Spin {
-  to {
-    -webkit-transform: rotate(1turn);
-    transform: rotate(1turn);
-  }
+
+.project:hover .bg {
+  @apply opacity-60;
 }

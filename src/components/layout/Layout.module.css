@@ -10,7 +10,25 @@
   background-size: 400% 400%;
   -webkit-animation: Gradient 15s ease infinite;
   animation: Gradient 15s ease infinite;
+  @apply min-h-screen;
 }
+.logo {
+  -webkit-animation: Spin 5s linear infinite;
+  animation: Spin 5s linear infinite;
+}
+@-webkit-keyframes Spin {
+  to {
+    -webkit-transform: rotate(1turn);
+    transform: rotate(1turn);
+  }
+}
+@keyframes Spin {
+  to {
+    -webkit-transform: rotate(1turn);
+    transform: rotate(1turn);
+  }
+}
+
 @-webkit-keyframes Gradient {
   0% {
     background-position: 0 50%;
