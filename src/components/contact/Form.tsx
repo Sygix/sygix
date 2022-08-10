@@ -59,7 +59,7 @@ export default function Form(props: { openWidget: () => void }) {
   }
 
   return (
-    <div className='fixed top-0 left-0 z-50 h-full w-screen overflow-auto bg-primary-500 p-5 sm:static sm:my-2 sm:h-auto sm:w-auto sm:rounded-md sm:shadow-lg'>
+    <div className='fixed top-0 left-0 z-50 h-full w-screen overflow-auto bg-neutral-700 p-5 sm:static sm:my-2 sm:h-auto sm:w-auto sm:rounded-md sm:shadow-lg'>
       <div className='text-center'>
         <h4 className='my-3 text-3xl font-semibold text-gray-200'>
           Contact Me
@@ -117,7 +117,7 @@ export default function Form(props: { openWidget: () => void }) {
                 formState.isSubmitSuccessful
               }
               type='submit'
-              className='ease w-full rounded-md bg-primary-600 px-3 py-4 text-white transition duration-300 hover:bg-primary-700 focus:bg-primary-700 focus:outline-none disabled:bg-gray-400'
+              className='ease w-full rounded-md bg-neutral-800 px-3 py-4 text-white transition duration-300 hover:bg-neutral-900 focus:bg-neutral-900 focus:outline-none disabled:bg-neutral-500'
             >
               Send Message
             </button>
@@ -149,7 +149,7 @@ export default function Form(props: { openWidget: () => void }) {
                 e.preventDefault();
                 props.openWidget();
               }}
-              className='ease w-full rounded-md bg-primary-600 px-3 py-4 text-white transition duration-300 hover:bg-primary-700 focus:bg-primary-700 focus:outline-none'
+              className='ease w-full rounded-md bg-neutral-800 px-3 py-4 text-white transition duration-300 hover:bg-neutral-900 focus:bg-neutral-900 focus:outline-none'
             >
               Close
             </button>

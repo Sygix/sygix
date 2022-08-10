@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import React, { useEffect, useRef } from 'react';
-import { FaBars, FaDiscord, FaTelegramPlane } from 'react-icons/fa';
+import { FaBars, FaDiscord, FaHome, FaTelegramPlane } from 'react-icons/fa';
 
 function Sidebar() {
   const sidebar = useRef(null);
@@ -26,7 +26,7 @@ function Sidebar() {
       >
         <button
           onClick={() => setSidebarState(!sidebarState)}
-          className='flex h-14 w-14 items-center justify-center rounded-full bg-indigo-500 shadow-lg transition duration-300 hover:bg-indigo-600 focus:bg-indigo-600 focus:outline-none'
+          className='flex h-14 w-14 items-center justify-center rounded-full bg-neutral-700 shadow-lg transition duration-300 hover:bg-neutral-600 focus:bg-neutral-600 focus:outline-none'
         >
           <FaBars className='h-6 w-6 text-white' />
         </button>
@@ -35,10 +35,10 @@ function Sidebar() {
         ref={sidebar}
         className={`${
           !sidebarState ? 'hidden' : ''
-        } absolute left-0 top-0 z-40 h-full min-h-screen w-64 shrink-0 shadow-lg xl:static`}
+        } fixed left-0 top-0 z-40 h-full min-h-screen w-64 shrink-0 shadow-lg`}
         aria-label='Sidebar'
       >
-        <div className='flex min-h-screen flex-col justify-between overflow-y-auto bg-primary-500 py-4 px-4'>
+        <div className='flex min-h-screen flex-col justify-between overflow-y-auto bg-neutral-700 py-4 px-4'>
           <nav>
             <p className='p-2 text-center text-white'>
               Sygix - FullStack Developer
@@ -46,8 +46,16 @@ function Sidebar() {
             <hr className='my-2' />
             <ul className='space-y-2'>
               <li>
+                <Link href='/'>
+                  <a className='flex items-center rounded-lg p-2 text-white transition duration-300 hover:bg-neutral-600'>
+                    <FaHome className='h-6 w-6 text-white' />
+                    <span className='ml-3'>Home</span>
+                  </a>
+                </Link>
+              </li>
+              <li>
                 <Link href='/discord'>
-                  <a className='flex items-center rounded-lg p-2 text-white transition duration-300 hover:bg-primary-600'>
+                  <a className='flex items-center rounded-lg p-2 text-white transition duration-300 hover:bg-neutral-600'>
                     <FaDiscord className='h-6 w-6 text-white' />
                     <span className='ml-3'>Discord</span>
                   </a>
@@ -55,7 +63,7 @@ function Sidebar() {
               </li>
               <li>
                 <Link href='https://telegram.me/Sygix'>
-                  <a className='flex items-center rounded-lg p-2 text-white transition duration-300 hover:bg-primary-600'>
+                  <a className='flex items-center rounded-lg p-2 text-white transition duration-300 hover:bg-neutral-600'>
                     <FaTelegramPlane className='h-6 w-6 text-white' />
                     <span className='ml-3'>Telegram</span>
                   </a>
