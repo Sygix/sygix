@@ -1,15 +1,31 @@
-.project .bg {
-  @apply opacity-0 transition-opacity duration-500;
+.presentation {
+  @apply mx-auto my-6 w-11/12 max-w-4xl px-6 text-xl text-gray-200 md:my-12 md:w-10/12 md:px-12 md:text-2xl lg:w-9/12;
+}
+.presentation span {
+  @apply font-medium text-white;
 }
 
-.project:hover .bg {
-  @apply opacity-60;
+.projectContainer {
+  @apply mb-6 flex w-11/12 flex-col items-center text-white md:mb-12 md:w-10/12 lg:w-9/12 2xl:w-8/12;
 }
-
-.techSVGContainer {
-  @apply flex items-center justify-center;
+.projectMockupBg {
+  @apply w-full rounded-3xl p-6 bg-blend-multiply shadow-lg md:p-12;
 }
-
+.projectMockup {
+  @apply rounded-3xl drop-shadow-xl;
+}
+.projectDescContainer {
+  @apply my-3 grid w-full grid-cols-2 gap-3 px-6 md:px-12;
+}
+.projectTitle {
+  @apply text-lg font-medium;
+}
+.projectTime {
+  @apply text-right text-lg font-light text-neutral-200;
+}
+.projectTech {
+  @apply col-span-2 flex items-center gap-3;
+}
 .techSVG {
-  @apply w-16 shadow-black drop-shadow-lg;
+  @apply w-14 shadow-black drop-shadow-lg;
 }
