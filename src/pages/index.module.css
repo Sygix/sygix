@@ -5,3 +5,11 @@
 .project:hover .bg {
   @apply opacity-60;
 }
+
+.techSVGContainer {
+  @apply flex items-center justify-center;
+}
+
+.techSVG {
+  @apply w-16 shadow-black drop-shadow-lg;
+}
