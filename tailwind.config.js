@@ -16,7 +16,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        primary: ['Inter', ...fontFamily.sans],
+        primary: ['Space Grotesk', ...fontFamily.sans],
       },
       colors: {
         primary: {
@@ -33,6 +33,8 @@ module.exports = {
           900: withOpacityValue('--tw-color-primary-900'),
         },
         dark: '#222222',
+        quadAttitude: '#E9A734',
+        isatis: '#93CDB3',
       },
       keyframes: {
         flicker: {

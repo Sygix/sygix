@@ -20,7 +20,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       >
         <Sidebar></Sidebar>
         <motion.div
-          className='relative flex h-28 w-full items-center justify-center'
+          className='relative z-10 flex h-28 w-full items-center justify-center'
           drag
           dragSnapToOrigin={true}
           whileDrag={{ scale: 3 }}
