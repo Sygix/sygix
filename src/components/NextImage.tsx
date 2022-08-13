@@ -1,11 +1,11 @@
-import Image, { ImageLoaderProps, ImageProps } from 'next/image';
+import Image, { ImageProps } from 'next/image';
 import * as React from 'react';
 
 import clsxm from '@/lib/clsxm';
 
 type NextImageProps = (
   | { width: string | number; height: string | number }
-  | { layout: 'fill'; width?: string | number; height?: string | number }
+  | { layout: string; width?: string | number; height?: string | number }
 ) &
   ImageProps;
 
@@ -27,7 +27,6 @@ export default function NextImage({
         height={height}
         layout={layout}
         alt={alt}
-        loader={customLoader}
         placeholder='blur'
         blurDataURL={`data:image/svg+xml;base64,${toBase64(
           shimmer(width ? +width : 700, height ? +height : 475)
@@ -37,10 +36,6 @@ export default function NextImage({
     </div>
   );
 }
-
-const customLoader = ({ src, width, quality }: ImageLoaderProps): string => {
-  return `${src}?w=${width}&q=${quality || 75}`;
-};
 
 const shimmer = (w: number, h: number) => `
 <svg width="${w}" height="${h}" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
