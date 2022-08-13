@@ -28,7 +28,7 @@ export default function HomePage() {
               objectFit='contain'
               objectPosition='center'
               src='/images/laboratoire-isatis-logo.svg'
-              alt='logo Sygix'
+              alt='logo du laboratoire isatis'
             />
             <div className='relative'>
               <h3 className='mb-6 shadow-black drop-shadow-lg'>
@@ -52,7 +52,7 @@ export default function HomePage() {
               objectFit='cover'
               objectPosition='center'
               src='/images/zouina-cheval-bg.png'
-              alt='logo Sygix'
+              alt='logo Zouina cheval'
             />
             <div className='relative'>
               <h3 className='mb-6 shadow-black drop-shadow-lg'>
@@ -76,7 +76,7 @@ export default function HomePage() {
               objectFit='cover'
               objectPosition='center'
               src='/images/quad-attitude-essaouira-bg.png'
-              alt='logo Sygix'
+              alt='logo Quad Attitude'
             />
             <div className='relative'>
               <h3 className='mb-6 shadow-black drop-shadow-lg'>
