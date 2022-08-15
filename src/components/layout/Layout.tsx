@@ -1,6 +1,7 @@
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import Image from 'next/image';
 import * as React from 'react';
+import { useRef } from 'react';
 
 import style from './Layout.module.css';
 
@@ -9,7 +10,22 @@ import clsxm from '@/lib/clsxm';
 import WidgetButton from '@/components/contact/WidgetButton';
 import Menu from '@/components/layout/Menu';
 
+const logoVariants = {
+  onView: {
+    rotate: [0, 360],
+    transition: {
+      repeat: Infinity,
+      repeatDelay: 1,
+      duration: 2,
+      ease: 'easeInOut',
+    },
+  },
+};
+
 export default function Layout({ children }: { children: React.ReactNode }) {
+  const logo = useRef(null);
+  const logoIsInView = useInView(logo);
+
   return (
     <>
       <div
@@ -20,25 +36,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       >
         <Menu />
         <motion.div
+          ref={logo}
           className='relative z-10 flex h-28 w-full items-center justify-center'
-          drag
-          dragSnapToOrigin={true}
-          whileDrag={{ scale: 3 }}
-          dragConstraints={{
-            top: 0,
-            left: -200,
-            right: 200,
-            bottom: 500,
-          }}
+          animate={logoIsInView ? logoVariants.onView : ''}
+          variants={logoVariants}
         >
           <Image
             onDragStart={(e) => {
               e.preventDefault();
             }}
-            className={clsxm(
-              style.logo,
-              'cursor-grab shadow-black drop-shadow-lg'
-            )}
+            className={clsxm(style.logo, 'shadow-black drop-shadow-lg')}
             layout='fill'
             src='/images/SygixLogoBW.svg'
             alt='logo Sygix'

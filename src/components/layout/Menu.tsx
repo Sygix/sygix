@@ -25,6 +25,7 @@ function Menu() {
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-ignore
       if (menu.current && !menu.current.contains(event.target)) {
+        setInAnimation(true);
         setOpen(false);
       }
     }

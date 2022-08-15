@@ -13,7 +13,7 @@ function WidgetButton() {
       <button
         onClick={openWidget}
         className={`${
-          openContactForm ? '' : 'animate-bounce'
+          openContactForm ? '' : 'lg:animate-bounce'
         } flex h-14 w-14 items-center justify-center rounded-full bg-neutral-700/30 shadow-lg backdrop-blur-lg transition duration-300 hover:bg-neutral-700/90 focus:bg-neutral-700/90 focus:outline-none`}
       >
         {openContactForm ? (
