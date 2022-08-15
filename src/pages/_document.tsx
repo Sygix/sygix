@@ -18,7 +18,7 @@ class MyDocument extends Document {
         <Head>
           <link
             rel='preload'
-            href='/fonts/inter-var-latin.woff2'
+            href='/fonts/SpaceGrotesk-VariableFont_wght.ttf'
             as='font'
             type='font/woff2'
             crossOrigin='anonymous'

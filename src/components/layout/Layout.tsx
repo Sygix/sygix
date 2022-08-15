@@ -7,7 +7,7 @@ import style from './Layout.module.css';
 import clsxm from '@/lib/clsxm';
 
 import WidgetButton from '@/components/contact/WidgetButton';
-import Sidebar from '@/components/layout/Sidebar';
+import Menu from '@/components/layout/Menu';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -18,7 +18,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           style.animatedBgGradient
         )}
       >
-        <Sidebar></Sidebar>
+        <Menu />
         <motion.div
           className='relative z-10 flex h-28 w-full items-center justify-center'
           drag
