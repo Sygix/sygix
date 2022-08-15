@@ -52,6 +52,7 @@ function Menu() {
             !inAnimation && !isOpen ? 'hidden' : ''
           } my-2 rounded-3xl bg-neutral-700/90 p-5 text-white shadow-lg backdrop-blur-lg`}
           animate={isOpen ? 'open' : 'closed'}
+          initial={variants.closed}
           variants={variants}
           onAnimationStart={() => setInAnimation(true)}
           onAnimationComplete={() => setInAnimation(false)}
