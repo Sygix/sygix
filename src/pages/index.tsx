@@ -37,6 +37,70 @@ export default function HomePage() {
           projects.
         </p>
 
+        {/*Bobines et Mélusine project*/}
+        <motion.div
+          className={style.projectContainer}
+          initial='offscreen'
+          whileInView='onscreen'
+          viewport={{ once: true, amount: 0.8 }}
+        >
+          <motion.figure
+            className={clsxm(style.projectMockupBg, 'bg-bobinesetmelusine/40')}
+            variants={mockupVariants}
+          >
+            <Link href='https://www.bobinesetmelusine.fr/'>
+              <a>
+                <NextImage
+                  className={style.projectMockup}
+                  layout='responsive'
+                  width={1902}
+                  height={1002}
+                  src='/images/bobines-et-melusine-mockup.png'
+                  alt='screenshot of Bobines et Mélusine website'
+                />
+              </a>
+            </Link>
+          </motion.figure>
+
+          <div className={style.projectDescContainer}>
+            <h3 className={style.projectTitle}>Bobines et Mélusine</h3>
+            <time className={style.projectTime} dateTime='2022'>
+              2022
+            </time>
+
+            <div className={style.projectTech}>
+              <NextImage
+                className={style.techSVG}
+                width={160}
+                height={160}
+                src='/svg/php.svg'
+                alt='logo PHP'
+              />
+              <NextImage
+                className={style.techSVG}
+                width={160}
+                height={160}
+                src='/svg/wordpress.svg'
+                alt='logo Wordpress'
+              />
+              <NextImage
+                className={clsxm(style.techSVG, '!w-32')}
+                width={696}
+                height={160}
+                src='/svg/woocommerce.svg'
+                alt='logo Woocommerce'
+              />
+              <NextImage
+                className={style.techSVG}
+                width={160}
+                height={160}
+                src='/svg/tailwindcss.svg'
+                alt='logo TailwindCSS'
+              />
+            </div>
+          </div>
+        </motion.div>
+
         {/*Quad Attitude project*/}
         <motion.div
           className={style.projectContainer}
