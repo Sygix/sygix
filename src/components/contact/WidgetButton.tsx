@@ -10,7 +10,10 @@ const variants = {
 };
 
 function WidgetButton() {
-  const openWidget = () => setOpen(!isOpen);
+  const openWidget = () => {
+    setInAnimation(true);
+    setOpen(!isOpen);
+  };
   const form = useRef(null);
   const [isOpen, setOpen] = useState(false);
   const [inAnimation, setInAnimation] = useState(false);
