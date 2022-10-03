@@ -59,7 +59,7 @@ export default function Form(props: { openWidget: () => void }) {
   }
 
   return (
-    <div className='fixed top-0 left-0 z-50 h-full w-screen overflow-auto bg-neutral-700/90 p-5 backdrop-blur-lg sm:static sm:my-2 sm:h-auto sm:w-auto sm:rounded-3xl sm:shadow-lg'>
+    <>
       <div className='text-center'>
         <h4 className='my-3 text-3xl font-semibold text-gray-200'>
           Contact Me
@@ -156,6 +156,6 @@ export default function Form(props: { openWidget: () => void }) {
           </div>
         </form>
       </div>
-    </div>
+    </>
   );
 }

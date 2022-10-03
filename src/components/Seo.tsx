@@ -138,6 +138,36 @@ const favicons: Array<Favicons> = [
   {
     rel: 'icon',
     type: 'image/png',
+    sizes: '36x36',
+    href: '/favicon/android-icon-36x36.png',
+  },
+  {
+    rel: 'icon',
+    type: 'image/png',
+    sizes: '48x48',
+    href: '/favicon/android-icon-48x48.png',
+  },
+  {
+    rel: 'icon',
+    type: 'image/png',
+    sizes: '72x72',
+    href: '/favicon/android-icon-72x72.png',
+  },
+  {
+    rel: 'icon',
+    type: 'image/png',
+    sizes: '96x96',
+    href: '/favicon/android-icon-96x96.png',
+  },
+  {
+    rel: 'icon',
+    type: 'image/png',
+    sizes: '144x144',
+    href: '/favicon/android-icon-144x144.png',
+  },
+  {
+    rel: 'icon',
+    type: 'image/png',
     sizes: '192x192',
     href: '/favicon/android-icon-192x192.png',
   },

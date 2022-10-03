@@ -9,12 +9,16 @@ import {
   FaTelegramPlane,
 } from 'react-icons/fa';
 
+import clsxm from '@/lib/clsxm';
+
+import Switch from '../buttons/Switch';
+
 const variants = {
   open: { opacity: 1, x: 0 },
   closed: { opacity: 0, x: '-100%' },
 };
 
-function Menu() {
+function Menu(props: { animateBg: boolean; setAnimateBg: () => void }) {
   const menu = useRef(null);
   const [isOpen, setOpen] = useState(false);
   const [inAnimation, setInAnimation] = useState(false);
@@ -93,6 +97,18 @@ function Menu() {
                     <span className='ml-3'>Telegram</span>
                   </a>
                 </Link>
+              </li>
+              <li className='flex items-center p-2'>
+                <Switch
+                  className={clsxm(
+                    'text-3xl',
+                    props.animateBg && '!bg-green-500/60'
+                  )}
+                  isDark={true}
+                  toggleIsOn={props.animateBg}
+                  toggle={props.setAnimateBg}
+                />
+                <span className='ml-3'>Background</span>
               </li>
             </ul>
           </nav>

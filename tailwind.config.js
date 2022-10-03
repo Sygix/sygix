@@ -35,6 +35,7 @@ module.exports = {
         dark: '#222222',
         quadAttitude: '#E9A734',
         isatis: '#93CDB3',
+        bobinesetmelusine: '#D9525D',
       },
       keyframes: {
         flicker: {
