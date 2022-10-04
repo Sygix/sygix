@@ -99,7 +99,7 @@ export default function HomePage() {
           <p>
             <span>I&apos;m Sygix</span>, a full stack web Developer. I love
             building awsome websites/apps and discovering new tech (currently
-            onto web3 🤙). Usually, I use tools like <span>React, NextJS</span>{' '}
+            onto web3 🤙). Usually, I use tools like <span>React, NextJS</span>
             and Angular, but currently I&apos;ve only done PHP and WordPress
             publicly available projects.
           </p>
