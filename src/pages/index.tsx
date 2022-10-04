@@ -1,6 +1,7 @@
-import { motion, Variants } from 'framer-motion';
+import { motion, useInView, Variants } from 'framer-motion';
 import Link from 'next/link';
 import * as React from 'react';
+import { useEffect, useRef } from 'react';
 import {
   FaAngular,
   FaGit,
@@ -40,7 +41,55 @@ const mockupVariants: Variants = {
   },
 };
 
+const scrollVariants: Variants = {
+  onView: {
+    x: [0, -1000, -1000, -1000, 0],
+    transition: {
+      repeat: Infinity,
+      duration: 20,
+      delay: 5,
+      repeatDelay: 5,
+      ease: 'easeInOut',
+    },
+  },
+};
+
 export default function HomePage() {
+  const neho = useRef(null);
+  const nehoIsInView = useInView(neho);
+
+  useEffect(() => {
+    function updateSize() {
+      if (neho.current) {
+        scrollVariants.onView = {
+          x: [
+            0,
+            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+            // @ts-ignore
+            -(neho.current.offsetWidth + 16),
+            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+            // @ts-ignore
+            -(neho.current.offsetWidth + 16),
+            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+            // @ts-ignore
+            -(neho.current.offsetWidth + 16),
+            0,
+          ],
+          transition: {
+            repeat: Infinity,
+            duration: 20,
+            delay: 5,
+            repeatDelay: 5,
+            ease: 'easeInOut',
+          },
+        };
+      }
+    }
+    window.addEventListener('resize', updateSize);
+    updateSize();
+    return () => window.removeEventListener('resize', updateSize);
+  });
+
   return (
     <>
       <Seo />
@@ -49,10 +98,10 @@ export default function HomePage() {
         <section className={style.presentation}>
           <p>
             <span>I&apos;m Sygix</span>, a full stack web Developer. I love
-            building awsome website/app and discovering new tech (currently onto
-            web3 🤙). Usually, I use tools like <span>React, NextJS</span> and
-            Angular, but currently I&apos;ve only done PHP and WordPress public
-            projects.
+            building awsome websites/apps and discovering new tech (currently
+            onto web3 🤙). Usually, I use tools like <span>React, NextJS</span>{' '}
+            and Angular, but currently I&apos;ve only done PHP and WordPress
+            publicly available projects.
           </p>
         </section>
 
@@ -237,6 +286,57 @@ export default function HomePage() {
               <div className={style.projectTech}>
                 <FaPhp className={style.techSVG} />
                 <FaWordpress className={style.techSVG} />
+              </div>
+            </div>
+          </motion.div>
+
+          {/*NeHo project*/}
+          <motion.div
+            className={style.projectContainer}
+            initial='offscreen'
+            whileInView='onscreen'
+            viewport={{ once: true, amount: 0.8 }}
+          >
+            <motion.figure
+              className={clsxm(
+                style.projectMockupBg,
+                'overflow-x-hidden bg-isatis/40'
+              )}
+              variants={mockupVariants}
+            >
+              <motion.div
+                ref={neho}
+                className={clsxm(style.projectMockup, 'flex gap-4')}
+                animate={nehoIsInView ? scrollVariants.onView : ''}
+                variants={scrollVariants}
+              >
+                <NextImage
+                  className='min-w-full'
+                  width={1289}
+                  height={810}
+                  src='/images/NeHo-consommations.png'
+                  alt='screenshot of Panga NeHo app'
+                />
+                <NextImage
+                  className='min-w-full'
+                  width={1296}
+                  height={814}
+                  src='/images/NeHo-consommations-history.png'
+                  alt='screenshot of Panga NeHo app consommations history'
+                />
+              </motion.div>
+            </motion.figure>
+
+            <div className={style.projectDescContainer}>
+              <h3 className={style.projectTitle}>Panga - NeHo</h3>
+              <time className={style.projectTime} dateTime='2021'>
+                2021
+              </time>
+
+              <div className={style.projectTech}>
+                <FaAngular className={style.techSVG} />
+                <FaNodeJs className={style.techSVG} />
+                <FaGit className={style.techSVG} />
               </div>
             </div>
           </motion.div>
