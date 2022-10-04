@@ -15,7 +15,7 @@
   @apply flex flex-wrap justify-center gap-8;
 }
 .skills .skillsContainer .skill {
-  @apply flex flex-col items-center gap-2;
+  @apply flex flex-col items-center gap-2 transition-transform duration-300 hover:scale-125;
 }
 .skills .skillsContainer .skill .skillSVG {
   @apply h-fit w-14 shadow-black drop-shadow-lg md:w-20;
