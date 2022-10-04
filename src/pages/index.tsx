@@ -41,7 +41,7 @@ const mockupVariants: Variants = {
   },
 };
 
-const scrollVariants: Variants = {
+const scrollVariants = {
   onView: {
     x: [0, -1000, -1000, -1000, 0],
     transition: {
