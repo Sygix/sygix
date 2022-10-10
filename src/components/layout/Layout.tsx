@@ -56,9 +56,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           variants={logoVariants}
         >
           <Image
-            onDragStart={(e) => {
-              e.preventDefault();
-            }}
             className={clsxm(style.logo, 'shadow-black drop-shadow-lg')}
             layout='fill'
             src='/images/SygixLogoBW.svg'
