@@ -8,7 +8,7 @@ import {
   FaHome,
   FaTelegramPlane,
 } from 'react-icons/fa';
-import { TbWorld } from 'react-icons/tb';
+import { SiIpfs } from 'react-icons/si';
 
 import clsxm from '@/lib/clsxm';
 
@@ -78,7 +78,7 @@ function Menu(props: { animateBg: boolean; setAnimateBg: () => void }) {
               <li>
                 <Link href='/ipfs'>
                   <a className='flex items-center rounded-lg p-2 transition duration-300 hover:bg-white/10'>
-                    <TbWorld className='h-6 w-6' />
+                    <SiIpfs className='h-6 w-6' />
                     <span className='ml-3'>IPFS Gateway</span>
                   </a>
                 </Link>
