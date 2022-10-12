@@ -40,7 +40,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <>
       <div
         className={clsxm(
-          'flex flex-col overflow-hidden',
+          'flex flex-col overflow-hidden antialiased',
           style.bgGradient,
           animateBg && style.animatedBgGradient
         )}
