@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { FormEvent, useState } from 'react';
+import { ChangeEvent, FormEvent, useState } from 'react';
 import { FiChevronRight } from 'react-icons/fi';
 
 import style from './ipfs.module.css';
@@ -8,16 +8,37 @@ import NextImage from '@/components/NextImage';
 import Seo from '@/components/Seo';
 
 export default function IpfsPage() {
-  const [inputValue, setInputValue] = useState(
-    'bafybeieb33pqideyl5ncd33kho622thym5rqv6sujrmelcuhkjlf2hdpu4'
-  );
+  const [formValues, setFormValues] = useState({
+    cid: 'bafybeieb33pqideyl5ncd33kho622thym5rqv6sujrmelcuhkjlf2hdpu4',
+    domain: 'ipfs',
+  });
 
-  const handleChange = (e: FormEvent<HTMLInputElement>) =>
-    setInputValue(e.currentTarget.value);
+  const handleInputChange = (e: FormEvent<HTMLInputElement>) => {
+    const target = e.currentTarget;
+    const value = target.type === 'checkbox' ? target.checked : target.value;
+    const name = target.name;
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    setFormValues({
+      ...formValues,
+      [name]: value,
+    });
+  };
+
+  const handleSelectChange = (e: ChangeEvent<HTMLSelectElement>) => {
+    const { value, name } = e.target;
+
+    setFormValues({
+      ...formValues,
+      [name]: value,
+    });
+  };
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    window.open('https://' + inputValue + '.ipfs.sygix.fr/', '_blank');
+    window.open(
+      'https://' + formValues.cid + '.' + formValues.domain + '.sygix.fr',
+      '_blank'
+    );
   };
 
   return (
@@ -40,10 +61,18 @@ export default function IpfsPage() {
               <input
                 type='text'
                 placeholder='Enter your cid'
-                value={inputValue}
-                onChange={handleChange}
+                name='cid'
+                value={formValues.cid}
+                onChange={handleInputChange}
               />
-              <span>.ipfs.sygix.fr</span>
+              <select
+                name='domain'
+                value={formValues.domain}
+                onChange={handleSelectChange}
+              >
+                <option value='ipfs'>ipfs.sygix.fr</option>
+                <option value='ipns'>ipns.sygix.fr</option>
+              </select>
             </div>
 
             <button type='submit'>
