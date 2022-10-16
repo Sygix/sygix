@@ -14,10 +14,13 @@
   @apply flex w-full items-center;
 }
 .ipfs .form input {
-  @apply m-0 w-full border-none p-0 text-base text-gray-800;
+  @apply m-0 w-full border-none p-0 text-base text-gray-800 focus:border-transparent focus:outline-none focus:ring-0 active:border-transparent active:outline-none active:ring-0;
+}
+.ipfs .form select {
+  @apply m-0 border-none bg-none p-0 focus:border-transparent focus:outline-none focus:ring-0 active:border-transparent active:outline-none active:ring-0;
 }
 .ipfs .form button {
-  @apply aspect-square h-full shrink-0 rounded-full bg-primary-gradient p-2 text-white transition-transform duration-300 hover:scale-125;
+  @apply aspect-square h-full shrink-0 rounded-full bg-primary-gradient p-2 text-white transition-transform duration-300 hover:scale-125 focus:scale-125;
 }
 .ipfs .form button svg {
   @apply inline-block h-full w-full;
