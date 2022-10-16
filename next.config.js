@@ -41,4 +41,18 @@ module.exports = {
       },
     ];
   },
+
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          {
+            key: 'x-ipfs-path',
+            value: '/ipfs/bafybeic2xgeywdtluydbnip6nglxsg4rboispzpncbzxthiwjox3guhyii',
+          }
+        ],
+      },
+    ]
+  },
 };
