@@ -78,6 +78,12 @@ export default function Seo(props: SeoProps) {
         content='/favicon/ms-icon-144x144.png'
       />
       <meta name='theme-color' content='#ffffff' />
+      <script
+        async
+        defer
+        data-website-id='661f8ddc-410d-49b4-86e7-0aa6c3adf084'
+        src='https://sygix-umami.herokuapp.com/umami.js'
+      ></script>
     </Head>
   );
 }
