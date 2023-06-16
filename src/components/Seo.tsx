@@ -80,9 +80,8 @@ export default function Seo(props: SeoProps) {
       <meta name='theme-color' content='#ffffff' />
       <script
         async
-        defer
-        data-website-id='661f8ddc-410d-49b4-86e7-0aa6c3adf084'
-        src='https://sygix-umami.herokuapp.com/umami.js'
+        src='https://analytics.umami.is/script.js'
+        data-website-id='d1c60784-8b1d-42f7-a255-c55654d49566'
       ></script>
     </Head>
   );
