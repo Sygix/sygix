@@ -124,7 +124,7 @@ function Menu(props: { animateBg: boolean; setAnimateBg: () => void }) {
           <div>
             <hr className='my-2' />
             <p className='p-2 text-center text-xs'>
-              Made with ❤ by Sygix © 2022
+              Made with ❤ by Sygix © {new Date().getFullYear()}
             </p>
           </div>
         </motion.div>

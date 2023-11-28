@@ -36,6 +36,7 @@ module.exports = {
         quadAttitude: '#E9A734',
         isatis: '#93CDB3',
         bobinesetmelusine: '#D9525D',
+        assettohosting: '#ff3d00',
       },
       keyframes: {
         flicker: {

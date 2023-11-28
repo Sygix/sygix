@@ -13,12 +13,14 @@ import {
 } from 'react-icons/fa';
 import {
   SiCss3,
+  SiGraphql,
   SiHtml5,
   SiJquery,
+  SiNextdotjs,
+  SiStrapi,
   SiTailwindcss,
   SiTypescript,
 } from 'react-icons/si';
-import { TbBrandNextjs } from 'react-icons/tb';
 
 import style from './index.module.css';
 
@@ -100,8 +102,13 @@ export default function HomePage() {
             <span>I&apos;m Sygix</span>, a full stack web Developer. I love
             building awsome websites/apps and discovering new tech (currently
             onto web3 🤙). Usually, I use tools like <span>React, NextJS</span>{' '}
-            and Angular, but currently I&apos;ve only done PHP and WordPress
-            publicly available projects.
+            and Angular.
+          </p>
+          <br></br>
+          <p>
+            Feel free to reach out to me using the form at the bottom of this
+            page or via my Telegram. I&apos;ll do my best to get back to you as
+            soon as possible. 😊
           </p>
         </section>
 
@@ -113,7 +120,7 @@ export default function HomePage() {
               <p>React</p>
             </div>
             <div className={style.skill}>
-              <TbBrandNextjs className={style.skillSVG} />
+              <SiNextdotjs className={style.skillSVG} />
               <p>NextJS</p>
             </div>
             <div className={style.skill}>
@@ -127,6 +134,14 @@ export default function HomePage() {
             <div className={style.skill}>
               <FaNodeJs className={style.skillSVG} />
               <p>NodeJS</p>
+            </div>
+            <div className={style.skill}>
+              <SiStrapi className={style.skillSVG} />
+              <p>Strapi</p>
+            </div>
+            <div className={style.skill}>
+              <SiGraphql className={style.skillSVG} />
+              <p>GraphQL</p>
             </div>
             <div className={style.skill}>
               <FaPhp className={style.skillSVG} />
@@ -157,6 +172,46 @@ export default function HomePage() {
 
         <section className={style.projects}>
           <h2>My work</h2>
+
+          {/*AssettoHosting project*/}
+          <motion.div
+            className={style.projectContainer}
+            initial='offscreen'
+            whileInView='onscreen'
+            viewport={{ once: true, amount: 0.8 }}
+          >
+            <motion.figure
+              className={clsxm(style.projectMockupBg, 'bg-assettohosting/40')}
+              variants={mockupVariants}
+            >
+              <Link href='https://assettohosting.com/'>
+                <a>
+                  <NextImage
+                    className={style.projectMockup}
+                    layout='responsive'
+                    width={1896}
+                    height={999}
+                    src='/images/assettohosting-mockup.png'
+                    alt='screenshot of AssettoHosting website'
+                  />
+                </a>
+              </Link>
+            </motion.figure>
+
+            <div className={style.projectDescContainer}>
+              <h3 className={style.projectTitle}>AssettoHosting</h3>
+              <time className={style.projectTime} dateTime='2023'>
+                2023
+              </time>
+
+              <div className={style.projectTech}>
+                <SiNextdotjs className={style.techSVG} />
+                <SiStrapi className={style.techSVG} />
+                <SiGraphql className={style.techSVG} />
+                <SiTailwindcss className={style.techSVG} />
+              </div>
+            </div>
+          </motion.div>
 
           {/*Bobines et Mélusine project*/}
           <motion.div
