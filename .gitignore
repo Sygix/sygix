@@ -1,43 +1,17 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-/.idea
-
-# dependencies
-/node_modules
-/.yarn
-/.pnp
-.pnp.js
-
-# testing
-/coverage
-
-# next.js
-/.next/
+/node_modules/
+/.*/
+!/.github/
 /out/
-/public/images/nextImageExportOptimizer/
-/public/images/next-image-export-optimizer-hashes.json
-
-# production
-/build
-
-# misc
-.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
 *.pem
+*.log
+.DS_Store
 
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# local env files
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# vercel
-.vercel
-
-# next-sitemap
-robots.txt
-sitemap.xml
+# Local design references and workspace tools
+/docs/references/
+/Sygix-v19/
+/Sygix-v19.zip
+/Sygix-Design-System-v19.html
