@@ -42,13 +42,15 @@ la compilation. Next.js l'intègre aux chemins des ressources.
 ## Référencement et partage
 
 Les valeurs communes sont dans [`site.ts`](../src/app/%28site%29/site.ts).
-Le layout public définit `metadataBase` et le modèle de titre.
+Le layout public définit `metadataBase`, le modèle de titre et les icônes.
 Chaque page définit sa propre URL canonique avec
 l'[API Metadata de Next.js](https://nextjs.org/docs/app/api-reference/functions/generate-metadata).
 L'accueil fournit aussi les données structurées `WebSite` et `Person` en
 [JSON-LD](https://nextjs.org/docs/app/guides/json-ld).
 
 L'export IPFS conserve les URL publiques pour le référencement.
+Les chemins du [manifeste](../src/app/manifest.ts) sont relatifs pour que
+les icônes et le lancement fonctionnent aussi sous un préfixe.
 
 ### Ajouter une page ou un article
 
@@ -65,6 +67,10 @@ pour une route paramétrée. Utiliser les mêmes données pour le contenu.
 - `bun run build` : vérifier la compilation complète avec Payload.
 - `bun run build:ipfs` : vérifier séparément l'export statique et contrôler
   que `out/` contient les ressources du site sans les routes Payload.
+- Après un changement des métadonnées, refaire l'export avec
+  `IPFS_BASE_PATH=/ipns/example.org bun run build:ipfs`. Vérifier dans
+  `out/index.html` l'URL canonique et les liens vers les icônes et le manifeste.
+  Relancer `bun run build:ipfs` pour revenir à un export sans préfixe.
 
 Les deux compilations nécessitent un accès réseau pour télécharger les
 polices. Pour une modification visuelle, suivre aussi les [contrôles du thème](theme.md#contrôles).

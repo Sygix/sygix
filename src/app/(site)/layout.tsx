@@ -5,6 +5,8 @@ import favicon from "./assets/images/favicon.png";
 import { site } from "./site";
 import "./assets/styles/theme.css";
 
+const basePath = process.env.IPFS_EXPORT === "1" ? (process.env.IPFS_BASE_PATH ?? "") : "";
+
 export const metadata: Metadata = {
   metadataBase: site.url,
   title: { default: site.title, template: `%s | ${site.name}` },
@@ -12,7 +14,13 @@ export const metadata: Metadata = {
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
-  icons: { icon: favicon.src },
+  icons: {
+    icon: [
+      { url: `${basePath}/favicon.ico`, type: "image/x-icon", sizes: "16x16 32x32 48x48" },
+      { url: favicon.src, type: "image/png", sizes: "96x96" },
+    ],
+    apple: { url: `${basePath}/icons/apple-touch-icon.png`, sizes: "180x180", type: "image/png" },
+  },
 };
 
 export const viewport: Viewport = {

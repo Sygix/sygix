@@ -42,7 +42,9 @@ dans `src/app/(site)/assets/fonts/index.ts`. Next.js télécharge les fichiers
 à la compilation et les sert avec le site. Ne versionner aucun binaire de
 police. Conserver les [licences](../public/licenses/).
 
-Ranger les images dans `src/app/(site)/assets/images/`.
+Ranger les images des composants dans `src/app/(site)/assets/images/`.
+Les icônes du manifeste et `favicon.ico` gardent des URL stables dans
+`public/`.
 
 ## Mise en page
 

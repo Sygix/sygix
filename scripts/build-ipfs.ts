@@ -6,6 +6,7 @@ const dir = ".ipfs";
 rmSync(dir, { recursive: true, force: true });
 for (const path of [
   "src/app/(site)",
+  "src/app/manifest.ts",
   "next.config.ts",
   "package.json",
   "postcss.config.json",
