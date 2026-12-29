@@ -13,5 +13,13 @@ export default async function nextConfig(): Promise<NextConfig> {
   }
 
   const { withPayload } = await import("@payloadcms/next/withPayload");
-  return withPayload({ poweredByHeader: false });
+  return withPayload({
+    poweredByHeader: false,
+    async headers() {
+      return ["/api/:path*", "/admin/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      }));
+    },
+  });
 }

@@ -48,15 +48,23 @@ l'[API Metadata de Next.js](https://nextjs.org/docs/app/api-reference/functions/
 L'accueil fournit aussi les données structurées `WebSite` et `Person` en
 [JSON-LD](https://nextjs.org/docs/app/guides/json-ld).
 
+Les trois univers partagent la même URL. Le [sitemap](../src/app/sitemap.ts)
+contient donc une seule entrée.
+[`robots.txt`](../src/app/robots.ts) indique le sitemap. Les robots peuvent
+lire l'en-tête `X-Robots-Tag: noindex, nofollow` de `/admin` et `/api`.
+L'authentification de Payload reste responsable du contrôle d'accès.
+
 L'export IPFS conserve les URL publiques pour le référencement.
 Les chemins du [manifeste](../src/app/manifest.ts) sont relatifs pour que
-les icônes et le lancement fonctionnent aussi sous un préfixe.
+les icônes et le lancement fonctionnent aussi sous un préfixe. Les robots
+consultent `robots.txt` à la racine du domaine, même sous un préfixe.
 
 ### Ajouter une page ou un article
 
-Dans le `page.tsx`, exporter `pageMetadata({ path, type, title, description })`
-comme `metadata`, ou renvoyer le même résultat depuis `generateMetadata`
-pour une route paramétrée. Utiliser les mêmes données pour le contenu.
+1. Dans le `page.tsx`, exporter `pageMetadata({ path, type, title, description })`
+   comme `metadata`, ou renvoyer le même résultat depuis `generateMetadata`
+   pour une route paramétrée. Utiliser les mêmes données pour le contenu.
+2. Ajouter la page au [sitemap](../src/app/sitemap.ts).
 
 ## Contrôles
 
@@ -69,7 +77,8 @@ pour une route paramétrée. Utiliser les mêmes données pour le contenu.
   que `out/` contient les ressources du site sans les routes Payload.
 - Après un changement des métadonnées, refaire l'export avec
   `IPFS_BASE_PATH=/ipns/example.org bun run build:ipfs`. Vérifier dans
-  `out/index.html` l'URL canonique et les liens vers les icônes et le manifeste.
+  `out/index.html` les liens vers les icônes et le manifeste, et la cohérence
+  de la canonique avec `out/sitemap.xml`.
   Relancer `bun run build:ipfs` pour revenir à un export sans préfixe.
 
 Les deux compilations nécessitent un accès réseau pour télécharger les

@@ -7,6 +7,8 @@ rmSync(dir, { recursive: true, force: true });
 for (const path of [
   "src/app/(site)",
   "src/app/manifest.ts",
+  "src/app/robots.ts",
+  "src/app/sitemap.ts",
   "next.config.ts",
   "package.json",
   "postcss.config.json",
