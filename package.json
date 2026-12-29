@@ -18,6 +18,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "payload": "payload",
     "generate": "payload generate:types && payload generate:importmap",
+    "generate:thumbnails": "bun scripts/generate-thumbnails.ts",
     "migrate": "PAYLOAD_MIGRATING=true payload migrate"
   },
   "overrides": {

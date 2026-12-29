@@ -143,10 +143,10 @@ pour Twitter/X.
 
 Les gravures du héros passent par `next/image` en qualité 90. Chaque
 `hero-*-blur.svg` contient une miniature WebP de 32 px, floutée et affichée
-pendant le chargement. La refaire quand la gravure change. Le flou
-automatique de Next.js noircit les zones transparentes. `PlaceholderScript`
-retire la miniature des images de `next/image` dès qu'elles sont prêtes, sans
-attendre l'hydratation.
+pendant le chargement. Le flou automatique de Next.js noircit les zones
+transparentes. `PlaceholderScript` retire la miniature des images de
+`next/image` dès qu'elles sont prêtes, sans attendre l'hydratation. Quand une
+gravure change, refaire les miniatures avec `bun run generate:thumbnails`.
 
 Les gravures restent en `loading="lazy"` : le navigateur ne télécharge que celle
 de l'univers affiché, au prix d'un départ un peu plus tardif. L'export IPFS n'a pas
