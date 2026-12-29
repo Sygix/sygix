@@ -5,16 +5,22 @@ import { resolve } from "node:path";
 // Next scans every route in app/. Build a separate tree to keep Payload server-only.
 const dir = ".ipfs";
 rmSync(dir, { recursive: true, force: true });
-for (const path of ["src/app/(site)", "package.json", "postcss.config.mjs", "tsconfig.json"]) {
+for (const path of [
+  "src/app/(site)",
+  "next.config.ts",
+  "package.json",
+  "postcss.config.json",
+  "tsconfig.json",
+]) {
   cpSync(path, `${dir}/${path}`, { recursive: true });
 }
 if (existsSync("public")) {
   cpSync("public", `${dir}/public`, { recursive: true });
 }
-cpSync("scripts/next.ipfs.mjs", `${dir}/next.config.mjs`);
 
 execFileSync("node", [resolve("node_modules/next/dist/bin/next"), "build", "--turbopack"], {
   cwd: dir,
+  env: { ...process.env, IPFS_EXPORT: "1" },
   stdio: "inherit",
 });
 

@@ -1,56 +1,57 @@
 # Thème du site
 
-Les variables Tailwind v4 sont dans [theme.css](../src/app/%28site%29/theme.css).
-Les styles de la page de comparaison sont isolés dans
-[preview.css](../src/app/%28site%29/preview.css). Le thème est chargé par le
-layout du site public uniquement.
+Tailwind CSS v4 passe par `@tailwindcss/postcss`. Le site public utilise
+un seul fichier CSS : `src/app/(site)/assets/styles/theme.css`. Y regrouper
+le thème, les styles de base et quelques propriétés globales.
 
-## Univers et couleurs
+Construire les composants réutilisables uniquement avec des classes
+Tailwind. Ne pas ajouter de CSS propre à un composant ni de variable de
+thème à usage unique comme `text-hero`.
 
-L'attribut `data-world` de `<html>` choisit la palette. Le sélecteur conserve
-le choix dans l'onglet courant quand le stockage de session est disponible.
+## Couleurs
 
-| Valeur | Univers | Fond      | Texte     | Secondaire | Accent    | Filet       |
-| ------ | ------- | --------- | --------- | ---------- | --------- | ----------- |
-| `0`    | Code    | `#0B0A09` | `#F8EFDF` | `#C0BBB4`  | `#FF8338` | `#FFFFFF2E` |
-| `1`    | IA      | `#EAE5FF` | `#1D1241` | `#484160`  | `#602BC4` | `#25174F44` |
-| `2`    | Web3    | `#030F0E` | `#E6FFF6` | `#B2CBC4`  | `#5FF3BC` | `#FFFFFF2E` |
+Définir les couleurs en OKLCH. Les gammes `orange`, `violet` et `emerald`
+vont de `100` à `900`, du plus clair au plus sombre. L'attribut `data-world`
+de `<html>` détermine la palette et son accent :
 
-Utiliser `bg-background`, `text-foreground`, `text-muted`, `text-accent` et
-`border-line` pour les composants. Sur un fond `bg-accent`, utiliser
-`text-on-accent`. Les neuf encres `tone-0` à `tone-8` suivent l'ordre de
-luminance des gravures. Les illustrations WebP sont déjà colorées.
+- **Code** : `orange-400`
+- **IA** : `violet-600`
+- **Web3** : `emerald-300`
 
-## Typographie
+Dans les composants, utiliser les alias communs aux trois univers :
+`bg-background`, `text-foreground`, `text-muted` et `border-line`.
+Pour l'accent, utiliser `text-accent` ou associer `bg-accent` à `text-on-accent`.
 
-Les polices sont locales, au format WOFF2. `font-display` utilise Cormorant
-Garamond (400, italique 400, 700), `font-sans` DM Sans (400 et 700) et
-`font-mono` DM Mono (400).
+## Polices et images
 
-Les tailles de texte sont fixes en `rem` à chaque palier. Le corps utilise
-`text-base`, puis `text-lg` dès 1 280 px et `text-xl` dès 1 536 px. La taille
-du héros dépend aussi de la hauteur disponible. Les dimensions ci-dessous
-sont celles des écrans de comparaison du guide v19.
+Déclarer Cormorant Garamond, DM Sans et DM Mono avec `next/font/google`
+dans `src/app/(site)/assets/fonts/index.ts`. Next.js télécharge les fichiers
+à la compilation et les sert avec le site. Ne versionner aucun binaire de
+police. Conserver les [licences](../public/licenses/).
 
-| Écran en px   | `text-hero` Code et IA | `text-hero` Web3 | `text-section` | `text-body` |
-| ------------- | ---------------------: | ---------------: | -------------: | ----------: |
-| 390 × 844     |                3,5 rem |            3 rem |          3 rem |       1 rem |
-| 768 × 1 024   |                  6 rem |          3,5 rem |          3 rem |       1 rem |
-| 1 440 × 900   |                  9 rem |          6,5 rem |        4,5 rem |   1,125 rem |
-| 1 920 × 1 080 |                 11 rem |          7,5 rem |       5,25 rem |    1,25 rem |
-
-La section **Mesures** de l'accueil affiche les valeurs calculées par le
-navigateur. La taille racine suit les préférences du lecteur.
+Ranger les images dans `src/app/(site)/assets/images/`.
 
 ## Mise en page
 
-`max-w-shell` limite l'accueil à 1 540 px, `max-w-content` les collections
-à 1 260 px et `max-w-reading` la lecture à 735 px. Utiliser `px-gutter`
-pour les marges, `py-section` entre les sections et `min-h-target` pour
-les cibles interactives. Les marges et la taille des illustrations restent
-fluides. Les variantes `mobile:` et `desktop:` se rejoignent à 740 px ;
-`compact:` s'applique jusqu'à 850 px inclus.
+Le [layout public](../src/app/%28site%29/layout.tsx) applique `font-sans`,
+`text-base`, `text-foreground` et `bg-background` à `<html>`. Le corps du
+texte et l'introduction héritent de 1 rem à toutes les largeurs. Garder la
+taille racine définie par le navigateur.
 
-Pour vérifier une évolution, comparer les trois univers aux quatre tailles
-du tableau, puis vérifier le passage à 740/741 px et à 850/851 px. Le kit
-de référence v19 reste local dans `docs/references/`.
+Exprimer les tailles de texte en `rem` avec les classes Tailwind. Partir de
+la plus petite largeur puis utiliser les préfixes Tailwind. Le héros passe
+à deux colonnes à `md`. Garder les marges et les images fluides. Utiliser
+des unités relatives, sans seuils arbitraires ni variantes par appareil.
+
+| Préfixe                 | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl` |
+| ----------------------- | ---- | ---- | ---- | ---- | ---- | ----- | ----- | ----- |
+| Largeur minimale en rem | 30   | 40   | 48   | 64   | 80   | 96    | 120   | 160   |
+
+`theme.css` complète l'échelle native avec `xs`, `3xl` et `4xl`.
+
+## Contrôles
+
+Comparer les trois univers sur écran étroit et large, puis de part et
+d'autre de chaque seuil. Vérifier les retours à la ligne, le contraste
+sur les fonds accentués et l'absence de débordement des images. Contrôler
+que les polices sont servies par le site. Garder `docs/references/` en local.

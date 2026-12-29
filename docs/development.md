@@ -1,21 +1,27 @@
-# Sygix v3
+# Développement
 
-Next.js App Router sert le site public (`src/app/(site)`) et Payload
-(`src/app/(payload)`). Tailwind CSS v4 s'applique uniquement au site.
+Next.js App Router avec Turbopack réunit le site public (`src/app/(site)`)
+et Payload (`src/app/(payload)`). Seul le site charge le [thème Tailwind](theme.md).
 
-## Développement local
+## Environnement
 
-Utiliser Bun 1.5 pour les dépendances et les scripts, ainsi que Node.js
-24.22.3+ (branche 24) ou 26.13.1+ pour Next.js et Payload.
+Avec Mise activé dans le terminal, exécuter `mise install` à la racine du
+dépôt, puis `bun install --frozen-lockfile`. Mise suit Node.js 26.x et
+Bun 1.x sans figer les versions correctives.
 
-1. Installer les dépendances avec `bun install --frozen-lockfile`.
-2. Créer une base PostgreSQL vide. Copier `.env.example` vers `.env`, renseigner
-   `POSTGRES_URL` et générer un `PAYLOAD_SECRET` avec `openssl rand -hex 32`.
-3. Exécuter `bun run migrate` puis `bun run dev`.
-4. Ouvrir [le site](http://localhost:3000).
+Pour les dépendances, utiliser des plages `^` qui autorisent les versions
+mineures et correctives compatibles. Après une modification de `package.json`,
+exécuter `bun install`, relire les changements et versionner `bun.lock`.
 
-`bun run check` vérifie le code avec Biome, `bun run format` le formate et
-`bun run typecheck` vérifie les types des routes et du projet.
+## Site avec Payload
+
+1. Créer une base PostgreSQL locale vide.
+2. Copier `.env.example` vers `.env` et renseigner les valeurs locales.
+   Garder `.env` hors du dépôt.
+3. Appliquer les migrations avec `bun run migrate`.
+4. Pour une session de développement, `bun run dev` démarre le
+   [site local](http://localhost:3000). Les agents ne doivent lancer ce
+   serveur que sur demande explicite.
 
 Après une modification des collections, exécuter `bun run generate`, puis
 `bun run payload migrate:create nom_de_la_modification`. Relire la migration,
@@ -24,13 +30,23 @@ La synchronisation automatique du schéma est désactivée.
 
 ## Export IPFS
 
-`bun run build:ipfs` construit le site public dans un dossier de travail
-`.ipfs/` et produit `out/`. Publier uniquement `out/`. La page actuelle ne
-dépend ni de la base ni des secrets. Le contenu éditorial futur devra être
-disponible à la compilation.
+`bun run build:ipfs` prépare une copie du site dans `.ipfs/` et écrit
+l'export dans `out/`. Les routes Payload restent hors de cette copie.
+Le contenu doit être disponible à la compilation. L'export ne doit dépendre
+ni d'un serveur Payload ni d'un accès direct à PostgreSQL.
 
-Par défaut, servir le site à la racine d'un domaine ou sur une passerelle
-par sous-domaine. Pour un préfixe stable, utiliser par exemple
-`IPFS_BASE_PATH=/ipns/example.org bun run build:ipfs`. Les chemins absolus de
-Next.js ne permettent pas de déplacer cet export sous un préfixe `/ipfs/<CID>/`
-arbitraire après compilation.
+Si un préfixe de chemin est nécessaire, définir `IPFS_BASE_PATH` avant
+la compilation. Next.js l'intègre aux chemins des ressources.
+
+## Contrôles
+
+- `bun run check` : vérifier le code et son formatage avec Biome.
+  `bun run format` réécrit les fichiers pour corriger le formatage.
+- `bun run typecheck` : générer les types des routes et vérifier le projet
+  en TypeScript strict, configurations et scripts compris.
+- `bun run build` : vérifier la compilation complète avec Payload.
+- `bun run build:ipfs` : vérifier séparément l'export statique et contrôler
+  que `out/` contient les ressources du site sans les routes Payload.
+
+Les deux compilations nécessitent un accès réseau pour télécharger les
+polices. Pour une modification visuelle, suivre aussi les [contrôles du thème](theme.md#contrôles).

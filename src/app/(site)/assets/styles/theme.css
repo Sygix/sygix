@@ -1,0 +1,101 @@
+@import "tailwindcss" source(none);
+@source "../../";
+
+@theme inline {
+  --font-display: var(--cormorant), Georgia, serif;
+  --font-sans: var(--dm-sans), sans-serif;
+  --font-mono: var(--dm-mono), monospace;
+}
+
+@theme static {
+  --breakpoint-xs: 30rem;
+  --breakpoint-3xl: 120rem;
+  --breakpoint-4xl: 160rem;
+
+  --color-orange-100: oklch(95.816% 0.04834 87.57);
+  --color-orange-200: oklch(86.724% 0.09523 65.508);
+  --color-orange-300: oklch(80.183% 0.13615 58.358);
+  --color-orange-400: oklch(73.874% 0.17312 48.245);
+  --color-orange-500: oklch(66.646% 0.17559 45.079);
+  --color-orange-600: oklch(55.449% 0.14505 45.24);
+  --color-orange-700: oklch(43.994% 0.11893 43.028);
+  --color-orange-800: oklch(30.994% 0.0798 44.003);
+  --color-orange-900: oklch(18.506% 0.04009 44.052);
+
+  --color-violet-100: oklch(88.477% 0.06577 299.646);
+  --color-violet-200: oklch(80.082% 0.1057 298.889);
+  --color-violet-300: oklch(71.822% 0.13773 297.362);
+  --color-violet-400: oklch(63.185% 0.17001 296.317);
+  --color-violet-500: oklch(55.222% 0.19714 294.378);
+  --color-violet-600: oklch(46.025% 0.21677 291.038);
+  --color-violet-700: oklch(39.739% 0.19209 289.701);
+  --color-violet-800: oklch(32.164% 0.15406 289.72);
+  --color-violet-900: oklch(25.048% 0.10615 294.359);
+
+  --color-emerald-100: oklch(98.573% 0.0205 161.496);
+  --color-emerald-200: oklch(93.212% 0.1023 166.806);
+  --color-emerald-300: oklch(87.015% 0.14937 165.163);
+  --color-emerald-400: oklch(79.628% 0.164 160.292);
+  --color-emerald-500: oklch(68.272% 0.14628 160.49);
+  --color-emerald-600: oklch(58.344% 0.1294 159.999);
+  --color-emerald-700: oklch(45.123% 0.09973 160.132);
+  --color-emerald-800: oklch(32.687% 0.06733 162.42);
+  --color-emerald-900: oklch(18.733% 0.03451 167.38);
+
+  --color-background: oklch(14.559% 0.0028 68.551);
+  --color-foreground: oklch(95.488% 0.02329 82.121);
+  --color-muted: oklch(79.414% 0.01128 76.582);
+  --color-line: oklch(100% 0 0 / 18.039%);
+  --color-accent: var(--color-orange-400);
+  --color-on-accent: var(--color-background);
+
+  --container-shell: 96.25rem;
+  --container-content: 78.75rem;
+  --container-reading: 45.9375rem;
+  --spacing-target: 2.75rem;
+  --spacing-section: clamp(4.125rem, 7vw, 7.25rem);
+  --spacing-gutter: 5.7vw;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    @variant md {
+      --spacing-gutter: 5vw;
+    }
+
+    @variant lg {
+      --spacing-gutter: min(6.6vw, 8.75rem);
+    }
+  }
+
+  :root[data-world="1"] {
+    color-scheme: light;
+    --color-background: oklch(93.362% 0.03529 294.527);
+    --color-foreground: oklch(22.918% 0.08475 288.646);
+    --color-muted: oklch(39.56% 0.05222 294.249);
+    --color-line: oklch(26.033% 0.09757 289.328 / 26.667%);
+    --color-accent: var(--color-violet-600);
+    --color-on-accent: oklch(100% 0 0);
+  }
+
+  :root[data-world="2"] {
+    --color-background: oklch(15.533% 0.02004 189.22);
+    --color-foreground: oklch(97.94% 0.02857 172.1);
+    --color-muted: oklch(82.14% 0.02867 176.88);
+    --color-accent: var(--color-emerald-300);
+  }
+
+  ::selection {
+    @apply bg-accent text-on-accent;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-accent;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+}
