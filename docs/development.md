@@ -75,6 +75,26 @@ Deux exports de code différent avec le même numéro partagent cet identifiant 
 onglet déjà ouvert ne détecte alors pas le nouveau. Augmenter la version à chaque
 mise en ligne évite ce cas.
 
+## Mesure d'audience
+
+`AnalyticsScript` charge [Umami](https://umami.is/docs) quand
+`UMAMI_SCRIPT_URL` et `UMAMI_WEBSITE_ID` sont définis à la compilation. Sans ces
+variables, aucun script n'est ajouté. Umami reçoit les pages vues, les Core Web
+Vitals, les erreurs JavaScript et les événements du site.
+
+- L'étiquette `web 3.0.0` ou `ipfs 3.0.0` indique d'où vient la visite et la version
+  consultée. Dans Umami, filtrer l'étiquette avec « contient » pour regrouper les
+  versions. Les erreurs n'ont pas d'étiquette : elles portent la version (`release`)
+  et `web` ou `ipfs` (`environment`).
+- Le site avec serveur n'envoie rien hors du domaine de `site.ts`. L'export IPFS accepte
+  tous les domaines, car chaque passerelle a le sien. `normalizeIpfsUrl` retire
+  `/ipfs/<adresse>` des URL pour qu'une page garde le même nom partout.
+- Les événements et leurs données sont typés dans
+  [`track.ts`](../src/lib/track.ts) : choix d'un univers et clic sur
+  un lien externe. Ajouter les nouveaux au même endroit.
+- Ne pas poser `data-umami-event` sur un lien interne : Umami annule le clic et recharge
+  toute la page, sans passer par `next/link`.
+
 ## Référencement et partage
 
 Les valeurs communes sont dans [`site.ts`](../src/config/site.ts).
