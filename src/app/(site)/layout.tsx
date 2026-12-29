@@ -1,6 +1,6 @@
 import { fonts } from "@assets/fonts";
 import favicon from "@assets/images/favicon.png";
-import { PlaceholderScript, WorldScript, WorldSync } from "@components";
+import { PlaceholderScript, SmoothScroll, WorldScript, WorldSync } from "@components";
 import { site } from "@config/site";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
@@ -42,6 +42,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <WorldSync />
+        <SmoothScroll />
         {children}
       </body>
     </html>
