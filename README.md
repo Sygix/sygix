@@ -1,7 +1,8 @@
 # Sygix v3
 
-Portfolio et journal de Sygix. Trois univers visuels partagent le même
-contenu : **Code**, **IA** et **Web3**.
+Portfolio et journal de Sygix. Trois univers visuels, **Code**, **IA** et
+**Web3**, partagent la même URL et les mêmes pages, mais chacun a son texte
+d'accueil.
 
 Le site utilise Next.js App Router avec Turbopack, TypeScript strict et
 Tailwind CSS v4. Payload CMS s'appuie sur PostgreSQL.
