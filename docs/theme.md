@@ -152,6 +152,10 @@ Les gravures restent en `loading="lazy"` : le navigateur ne télécharge que cel
 de l'univers affiché, au prix d'un départ un peu plus tardif. L'export IPFS n'a pas
 de serveur pour redimensionner les images et sert donc les gravures d'origine.
 
+L'emblème du header s'affiche jusqu'à 80 px. Avec `width={120}`, `next/image`
+sert un fichier de 128 px, ou de 256 px sur un écran dense, pour garder ses
+détails nets.
+
 ## Mise en page
 
 Le [layout public](../src/app/%28site%29/layout.tsx) applique `font-sans`,
