@@ -28,6 +28,13 @@ utiliser `--alpha()` sans recopier la valeur de la couleur.
 | `text-on-primary`            | `background`       | `white`                 | `background`       |
 | `border-line`                | `white` à 18,039 % | `violet-850` à 26,667 % | `white` à 18,039 % |
 
+## Ombres
+
+Définir les ombres réutilisables dans `@theme` avec `--shadow-*` et
+utiliser la classe Tailwind correspondante dans les composants.
+`shadow-glow` applique un halo de `0.9375rem` dans la couleur primaire
+de l'univers actif à 45 % d'opacité.
+
 ## Polices et images
 
 Déclarer Cormorant Garamond, DM Sans et DM Mono avec `next/font/google`

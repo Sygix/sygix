@@ -61,6 +61,8 @@
   --color-secondary: var(--color-neutral-300);
   --color-line: --alpha(var(--color-white) / 18.039%);
 
+  --shadow-glow: 0 0 0.9375rem --alpha(var(--color-primary) / 45%);
+
   --container-shell: 96.25rem;
   --container-content: 78.75rem;
   --container-reading: 45.9375rem;

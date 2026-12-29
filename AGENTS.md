@@ -17,7 +17,8 @@ les textes rédigés, y compris les titres, métadonnées et descriptions de PR.
   statique IPFS des routes et des dépendances serveur de Payload.
 - Suivre le [guide du thème](docs/theme.md) : classes Tailwind CSS v4
   uniquement dans les composants, styles globaux dans le seul `theme.css`
-  du site. Utiliser les préfixes Tailwind de `xs` à `4xl`, sans variantes
+  du site. Définir les ombres dans `@theme` avec `--shadow-*` et réutiliser
+  leurs classes Tailwind. Utiliser les préfixes de `xs` à `4xl`, sans variantes
   par appareil ni seuils arbitraires. Écrire les tailles en unités relatives
   et les couleurs en OKLCH avec des gammes Tailwind numérotées. Utiliser
   les `rem` pour la typographie. Sur le site public, définir les styles
