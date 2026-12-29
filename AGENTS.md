@@ -49,6 +49,7 @@ The documentation of the installed Next.js version is in `node_modules/next/dist
 - **One pull request, one subject.** Stack the ones that depend on each other with `gh stack`. A change to an open pull request is a fixup of the commit it corrects.
 - **Pull request description:** a sentence of context, then short bullets on what changes and why.
 - **History:** linear, no merge commit.
+- **Version:** every released change to the site, content excluded, raises `version` in `package.json` (patch, minor or major).
 
 ## Public repository
 

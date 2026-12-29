@@ -55,6 +55,26 @@ ni d'un serveur Payload ni d'un accès direct à PostgreSQL.
 Si un préfixe de chemin est nécessaire, définir `IPFS_BASE_PATH` avant
 la compilation. Next.js l'intègre aux chemins des ressources.
 
+## Version du site
+
+`version` dans `package.json` suit le code du site, à partir de `3.0.0`. Elle
+augmente à chaque changement mis en ligne, hors contenu : correctif pour une
+correction, mineure pour une nouveauté, majeure pour une refonte.
+
+La lire depuis `@config/version`. Dans `site.ts`, elle enverrait tout
+`package.json` aux visiteurs, car des composants client importent ce fichier.
+
+Chaque page l'indique dans `<meta name="version">`. L'export IPFS s'en sert aussi
+comme identifiant de compilation, à la place de la valeur aléatoire de Next.js :
+le même code donne les mêmes pages. Seule la page 404 par défaut de Next.js peut
+varier d'un export à l'autre, car l'ordre de ses balises n'est pas fixe. Une page
+404 propre au site est à prévoir pour que la même version garde la même adresse
+IPFS.
+
+Deux exports de code différent avec le même numéro partagent cet identifiant : un
+onglet déjà ouvert ne détecte alors pas le nouveau. Augmenter la version à chaque
+mise en ligne évite ce cas.
+
 ## Référencement et partage
 
 Les valeurs communes sont dans [`site.ts`](../src/config/site.ts).
