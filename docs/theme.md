@@ -25,7 +25,13 @@ import { ButtonLink, Icon, Text } from "@components/elements";
 
 - `UnstyledButton` conserve les attributs natifs et prend `type="button"`
   par défaut. `Button` ajoute les variantes `primary` et `secondary`.
-- `UnstyledLink` requiert `href`. `ButtonLink` reste un lien et partage
+- `UnstyledLink` choisit la balise selon l'URL. Une page du site passe par
+  `next/link`. Une ancre `#` et une URL complète (`https:`, `mailto:`)
+  rendent un `<a>` natif : le focus suit alors la cible de l'ancre. Les liens
+  `http` et `https` s'ouvrent dans un nouvel onglet. `openNewTab` force ou
+  désactive ce choix. Un nouvel onglet est signalé par le curseur
+  `cursor-newtab` et, pour les lecteurs d'écran, par `site.newTabNotice`, ajouté
+  au texte du lien ou à son `aria-label`. `ButtonLink` reste un lien et partage
   les variantes et les formes de `Button` via `useButtonClasses`.
 - `UnstyledText` rend un `span` ou un paragraphe avec `as="p"`. `Text`
   ajoute les variantes `default`, `primary` et `secondary`. `UnderlinedText`
