@@ -5,8 +5,12 @@ import { useLayoutEffect } from "react";
 
 export function WorldSync() {
   useLayoutEffect(() => {
+    const root = document.documentElement;
     const unsubscribe = useWorldStore.subscribe(({ world }) => {
-      document.documentElement.dataset.world = world;
+      root.dataset.world = world;
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute("content", getComputedStyle(root).backgroundColor);
     });
     useWorldStore.persist.rehydrate();
     return unsubscribe;

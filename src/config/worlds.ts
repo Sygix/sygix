@@ -13,3 +13,5 @@ export const worlds = [
 
 export type World = (typeof worlds)[number];
 export type WorldId = World["id"];
+
+export const worldStorageKey = "sygix-world";

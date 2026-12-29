@@ -1,4 +1,4 @@
-import { type WorldId, worlds } from "@config/worlds";
+import { type WorldId, worldStorageKey, worlds } from "@config/worlds";
 import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
 
@@ -24,7 +24,7 @@ export const useWorldStore = create<WorldState>()(
       setWorld: (world) => set({ world }),
     }),
     {
-      name: "sygix-world",
+      name: worldStorageKey,
       storage: createJSONStorage(browserStorage),
       partialize: ({ world }) => ({ world }),
       merge: (saved, state) => {

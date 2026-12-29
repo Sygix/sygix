@@ -65,12 +65,24 @@ le balisage commun une fois, autour de `EachWorld` :
 `worlds.ts` contient l'identité visuelle fixe. Les textes sont dans
 `world-contents.ts` et passent en props depuis `page.tsx`.
 
-Le store Zustand `useWorldStore` change d'univers et fournit l'état
-accessible. Ne pas l'utiliser pour choisir une classe ou un contenu visible.
-Son middleware `persist` garde le choix dans `localStorage` pour la visite
-suivante. `WorldSync` le relit après l'hydratation, puis répercute chaque
-changement sur `data-world`. Une valeur inconnue est ignorée. Si le navigateur
-bloque le stockage, le choix reste actif sur la page.
+`WorldScript` applique le choix conservé dans `localStorage` avant le premier
+affichage. Il ajoute aussi une balise `theme-color` en tête de `<head>` : le
+navigateur retient la première, et celle de Next.js reste intacte pour
+l'hydratation.
+
+Le store Zustand `useWorldStore` change d'univers et fournit l'état accessible.
+Ne pas l'utiliser pour choisir une classe ou un contenu visible. Son middleware
+`persist` garde le choix dans `localStorage` pour la visite suivante. `WorldSync`
+le relit après l'hydratation, puis répercute chaque changement sur `data-world` et
+`theme-color`. Chaque onglet ouvert garde son univers.
+
+`WorldScript` lit la valeur écrite par `persist` : si son format change, adapter les
+deux. Une valeur inconnue est ignorée. Si le navigateur bloque le stockage, le choix
+reste actif sur la page.
+
+`themeColor` dans `site.ts` recopie la couleur `bg-background` de l'univers Code,
+car le manifeste et la balise `theme-color` de Next.js ne lisent pas le CSS. Les
+modifier ensemble.
 
 ## Couleurs
 

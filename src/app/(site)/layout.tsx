@@ -1,6 +1,6 @@
 import { fonts } from "@assets/fonts";
 import favicon from "@assets/images/favicon.png";
-import { WorldSync } from "@components";
+import { WorldScript, WorldSync } from "@components";
 import { site } from "@config/site";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
@@ -34,7 +34,11 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       lang={site.language}
       data-world="code"
       className={`${fonts} bg-background font-sans text-base text-foreground`}
+      suppressHydrationWarning
     >
+      <head>
+        <WorldScript />
+      </head>
       <body>
         <WorldSync />
         {children}
