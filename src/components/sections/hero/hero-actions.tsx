@@ -2,7 +2,7 @@ import { ButtonLink, Icon } from "@components/elements";
 
 export function HeroActions() {
   return (
-    <div className="mt-5 flex items-center justify-center gap-[clamp(1.25rem,2.5vw,2.75rem)] max-lg:text-sm md:mt-[clamp(1.625rem,4.2svh,3.375rem)] md:justify-start">
+    <div className="mt-5 flex items-center justify-center gap-5 max-lg:text-sm md:mt-8 md:justify-start lg:gap-8 xl:mt-10">
       <ButtonLink href="#palette">
         <Icon name="tiles" className="size-5" />
         Voir la palette

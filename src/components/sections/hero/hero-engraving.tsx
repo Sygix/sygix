@@ -7,22 +7,21 @@ export function HeroEngraving({ world }: { world: World }) {
     <div
       aria-hidden="true"
       className={clsxm(
-        `pointer-events-none relative my-auto shrink-0
-        size-[min(82vw,clamp(31svh,120svh_-_40rem,37svh),29.0625rem)]
-        md:absolute md:top-1/2 md:my-0 md:size-[50vw] md:-translate-x-1/2 md:-translate-y-[49%]
-        lg:size-[min(50vw,75svh,55.9375rem)]`,
-        world.name === "IA" ? "-scale-x-100 md:left-[24%]" : "md:left-3/4",
+        "pointer-events-none relative min-h-40 flex-1 self-stretch md:my-2 md:min-h-0",
+        world.name === "IA" ? "-scale-x-100" : "md:order-last",
       )}
     >
-      <span className="absolute inset-[4%] -z-10 rounded-full border border-primary/19" />
-      <span className="absolute inset-[2%] -z-10 rounded-full border border-dashed border-primary/19" />
-      <Image
-        src={world.image}
-        alt=""
-        unoptimized
-        loading="eager"
-        className="size-full mask-[linear-gradient(transparent,black_2%_90%,transparent),linear-gradient(to_right,transparent,black_5%_95%,transparent)] mask-intersect"
-      />
+      <div className="absolute inset-0 isolate m-auto aspect-square max-h-full max-w-full">
+        <span className="absolute inset-0 -z-10 scale-90 rounded-full border border-primary/20" />
+        <span className="absolute inset-0 -z-10 scale-95 rounded-full border border-dashed border-primary/20" />
+        <Image
+          src={world.image}
+          alt=""
+          unoptimized
+          loading="eager"
+          className="size-full mask-x-from-95% mask-t-from-98% mask-b-from-90%"
+        />
+      </div>
     </div>
   );
 }

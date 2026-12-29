@@ -7,7 +7,7 @@ export function Typography() {
       <div className="mb-5 font-display text-4xl leading-none tracking-tight lg:text-5xl xl:text-6xl 2xl:text-7xl">
         Cormorant <em className="text-primary">Garamond</em>
       </div>
-      <Text as="p" variant="secondary" className="max-w-reading leading-relaxed">
+      <Text as="p" variant="secondary" className="max-w-3xl leading-relaxed">
         DM Sans accompagne la lecture et la navigation. Les titres en Cormorant Garamond associent
         le romain et l’italique. DM Mono distingue les valeurs techniques.
       </Text>

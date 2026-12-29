@@ -92,10 +92,19 @@ Le [layout public](../src/app/%28site%29/layout.tsx) applique `font-sans`,
 texte et l'introduction héritent de 1 rem à toutes les largeurs. Garder la
 taille racine définie par le navigateur.
 
-Exprimer les tailles de texte en `rem` avec les classes Tailwind. Partir de
-la plus petite largeur puis utiliser les préfixes Tailwind. Le héros passe
-à deux colonnes à `md`. Garder les marges et les images fluides. Utiliser
-des unités relatives, sans seuils arbitraires ni variantes par appareil.
+Privilégier les échelles natives de Tailwind pour les tailles, les espacements
+et les largeurs. Choisir le palier le plus proche de la maquette. Réserver les
+valeurs entre crochets aux besoins sans équivalent, comme les motifs de fond,
+les masques SVG, la découpe du bouton Code ou `env(safe-area-inset-bottom)`.
+
+Exprimer les tailles de texte en `rem`. Pour les grands titres, `text-10xl`
+(10 rem) et `text-11xl` (12 rem) prolongent l'échelle après `text-9xl`.
+`leading-display` resserre les lignes des grands titres en Cormorant Garamond.
+
+Partir de la plus petite largeur puis utiliser les préfixes Tailwind, sans
+seuils arbitraires ni variantes par appareil. La gravure occupe l'espace
+disponible au-dessus du texte. À partir de `md`, la grille du héros lui
+réserve une colonne. `aspect-square` conserve ses proportions.
 
 | Préfixe                 | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl` |
 | ----------------------- | ---- | ---- | ---- | ---- | ---- | ----- | ----- | ----- |

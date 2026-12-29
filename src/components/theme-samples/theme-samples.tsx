@@ -5,7 +5,7 @@ import { Typography } from "./typography";
 export function ThemeSamples() {
   return (
     <div className="px-gutter">
-      <div className="mx-auto max-w-content">
+      <div className="mx-auto max-w-7xl">
         <Palette />
         <Typography />
         <Measurements />

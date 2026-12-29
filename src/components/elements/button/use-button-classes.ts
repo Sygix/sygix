@@ -14,7 +14,7 @@ const variants = {
   primary: `min-h-12 bg-primary px-4 font-bold text-on-primary
     hover:bg-foreground hover:text-background focus-visible:bg-foreground focus-visible:text-background
     lg:min-h-14 lg:px-6`,
-  secondary: "min-h-target hover:text-primary",
+  secondary: "min-h-11 hover:text-primary",
 };
 
 export type ButtonVariant = keyof typeof variants;

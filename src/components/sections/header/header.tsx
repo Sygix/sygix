@@ -12,20 +12,20 @@ export function Header() {
   const world = useWorldStore((state) => state.world);
 
   return (
-    <header className="relative flex min-h-17.5 items-center justify-between border-b border-line md:min-h-[clamp(5.25rem,7vw,7.25rem)]">
+    <header className="relative flex min-h-16 items-center justify-between border-b border-line md:min-h-20 xl:min-h-24 2xl:min-h-28">
       <UnstyledLink
         href="#top"
-        className="flex items-center gap-[0.22em] font-display text-[1.75rem] leading-none font-bold tracking-tighter md:text-[2rem] lg:text-4xl 2xl:text-[2.5rem]"
+        className="flex items-center gap-2 font-display text-3xl leading-none font-bold tracking-tighter lg:text-4xl 2xl:text-5xl"
       >
-        <Image src={world.mark} unoptimized alt="" className="h-auto w-[1.9em]" />
+        <Image src={world.mark} unoptimized alt="" className="h-auto w-14 lg:w-16 2xl:w-20" />
         Sygix
       </UnstyledLink>
-      <nav aria-label="Thème" className="flex gap-4 max-md:text-sm lg:gap-[min(4vw,4.375rem)]">
+      <nav aria-label="Thème" className="flex gap-4 max-md:text-sm lg:gap-10 xl:gap-14 2xl:gap-16">
         {links.map(({ numeral, label, href }) => (
           <UnstyledLink
             key={href}
             href={href}
-            className="flex min-h-target items-center gap-[0.6rem] hover:text-primary max-md:last:hidden"
+            className="flex min-h-11 items-center gap-2.5 hover:text-primary max-md:last:hidden"
           >
             <span className="hidden font-display text-primary md:inline">{numeral}</span>
             {label}

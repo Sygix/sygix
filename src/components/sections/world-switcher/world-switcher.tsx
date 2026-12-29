@@ -8,11 +8,11 @@ export function WorldSwitcher() {
   const setWorld = useWorldStore((state) => state.setWorld);
 
   return (
-    <div className="relative h-[calc(4.75rem_+_env(safe-area-inset-bottom))] border-t border-line px-[3%] pb-[env(safe-area-inset-bottom)] md:h-[clamp(5.9375rem,12.7svh,9.0625rem)] md:px-0">
+    <div className="relative border-t border-line pb-[env(safe-area-inset-bottom)] max-md:px-2">
       <RuleEnds edge="top" />
       <fieldset
         aria-label="Univers"
-        className="mx-auto flex h-full max-w-[41.875rem] justify-between"
+        className="mx-auto flex h-20 max-w-2xl justify-between md:h-24 xl:h-28 2xl:h-32"
       >
         {worlds.map((option) => {
           const active = world.id === option.id;
