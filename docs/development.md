@@ -31,7 +31,8 @@ La synchronisation automatique du schéma est désactivée.
 ## Export IPFS
 
 `bun run build:ipfs` prépare une copie du site dans `.ipfs/` et écrit
-l'export dans `out/`. Les routes Payload restent hors de cette copie.
+l'export dans `out/`. Next.js compile toutes les routes de `src/app/` : la copie
+exclut celles de Payload, qui ont besoin d'un serveur.
 Le contenu doit être disponible à la compilation. L'export ne doit dépendre
 ni d'un serveur Payload ni d'un accès direct à PostgreSQL.
 
