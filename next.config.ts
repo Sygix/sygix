@@ -14,7 +14,7 @@ export default async function nextConfig(): Promise<NextConfig> {
   }
 
   const { withPayload } = await import("@payloadcms/next/withPayload");
-  return withPayload({
+  const config = withPayload({
     agentRules: false,
     poweredByHeader: false,
     images: { formats: ["image/avif", "image/webp"], qualities: [75, 90] },
@@ -25,4 +25,16 @@ export default async function nextConfig(): Promise<NextConfig> {
       }));
     },
   });
+
+  return {
+    ...config,
+    async headers() {
+      const rules = (await config.headers?.()) ?? [];
+      return rules.map((rule) =>
+        rule.headers.some(({ key }) => key === "Critical-CH")
+          ? { ...rule, source: "/admin/:path*" }
+          : rule,
+      );
+    },
+  };
 }
