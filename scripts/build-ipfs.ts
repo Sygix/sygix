@@ -13,6 +13,7 @@ for (const path of [
   "src/components",
   "src/config",
   "src/lib",
+  "src/stores",
   "next.config.ts",
   "package.json",
   "postcss.config.json",

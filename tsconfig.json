@@ -16,9 +16,11 @@
     "plugins": [{ "name": "next" }],
     "paths": {
       "@assets/*": ["./src/assets/*"],
+      "@components": ["./src/components"],
       "@components/*": ["./src/components/*"],
       "@config/*": ["./src/config/*"],
       "@lib/*": ["./src/lib/*"],
+      "@stores/*": ["./src/stores/*"],
       "@payload-config": ["./src/payload.config.ts"]
     }
   },

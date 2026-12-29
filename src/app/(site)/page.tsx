@@ -1,4 +1,4 @@
-import { ThemePreview } from "@components/theme-preview";
+import { Cover, ThemeSamples } from "@components";
 import { site } from "@config/site";
 import { pageMetadata } from "@lib/metadata";
 
@@ -28,7 +28,10 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json">{JSON.stringify(website).replace(/</g, "\\u003c")}</script>
-      <ThemePreview />
+      <main id="top">
+        <Cover />
+        <ThemeSamples />
+      </main>
     </>
   );
 }

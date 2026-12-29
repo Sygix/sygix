@@ -1,5 +1,6 @@
 import { fonts } from "@assets/fonts";
 import favicon from "@assets/images/favicon.png";
+import { WorldSync } from "@components";
 import { site } from "@config/site";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
@@ -34,7 +35,10 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       data-world="0"
       className={`${fonts} bg-background font-sans text-base text-foreground`}
     >
-      <body>{children}</body>
+      <body>
+        <WorldSync />
+        {children}
+      </body>
     </html>
   );
 }

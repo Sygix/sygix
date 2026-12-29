@@ -9,6 +9,41 @@ Construire les composants réutilisables uniquement avec des classes
 Tailwind. Ne pas ajouter de CSS propre à un composant ni de variable de
 thème à usage unique comme `text-hero`.
 
+## Composants
+
+Créer un dossier par composant dans `src/components/`.
+Garder les éléments propres à un composant dans son dossier, avec un
+fichier par élément. Par exemple, `sections/hero/` regroupe le héros, son
+titre, sa gravure et ses actions. Réexporter les composants partagés
+depuis les `index.ts` de `components`, `sections` et `elements`. Dans un
+même dossier, importer les fichiers voisins avec `./` pour éviter les cycles.
+Ailleurs, utiliser l'[alias du dossier](development.md), comme `@components/`.
+
+```tsx
+import { ButtonLink, Icon, Text } from "@components/elements";
+```
+
+- `UnstyledButton` conserve les attributs natifs et prend `type="button"`
+  par défaut. `Button` ajoute les variantes `primary` et `secondary`.
+- `UnstyledLink` requiert `href`. `ButtonLink` reste un lien et partage
+  les variantes et les formes de `Button` via `useButtonClasses`.
+- `UnstyledText` rend un `span` ou un paragraphe avec `as="p"`. `Text`
+  ajoute les variantes `default`, `primary` et `secondary`. `UnderlinedText`
+  souligne le texte en permanence ou au survol avec `underline="hover"`.
+
+Utiliser `clsxm` pour combiner les classes conditionnelles et résoudre
+les conflits Tailwind. Placer `className` en dernier pour laisser le
+composant appelant personnaliser le résultat. Garder une simple chaîne
+pour les classes fixes.
+
+Les données des univers sont dans `worlds.ts`. Le store Zustand
+`useWorldStore` expose `world` et `setWorld`. Son middleware `persist` garde le
+choix dans `localStorage` pour la visite suivante. `WorldSync` le relit après
+l'hydratation, puis répercute chaque changement sur `data-world`. Une valeur
+inconnue est ignorée. Si le navigateur bloque le stockage, le choix reste actif
+sur la page.
+Le rendu initial utilise Code, y compris dans l'export statique.
+
 ## Couleurs
 
 Définir les valeurs OKLCH dans les palettes de `theme.css`. Les tons
