@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
-@source "../../";
+@source "../../app/(site)";
+@source "../../components";
 
 @theme inline {
   --font-display: var(--cormorant), Georgia, serif;

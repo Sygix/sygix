@@ -1,5 +1,5 @@
+import { site } from "@config/site";
 import type { Metadata } from "next";
-import { site } from "./site";
 
 type PageMetadata = {
   path: `/${string}`;

@@ -1,9 +1,9 @@
+import { fonts } from "@assets/fonts";
+import favicon from "@assets/images/favicon.png";
+import { site } from "@config/site";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { fonts } from "./assets/fonts";
-import favicon from "./assets/images/favicon.png";
-import { site } from "./site";
-import "./assets/styles/theme.css";
+import "@assets/styles/theme.css";
 
 const basePath = process.env.IPFS_EXPORT === "1" ? (process.env.IPFS_BASE_PATH ?? "") : "";
 

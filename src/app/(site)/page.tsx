@@ -1,6 +1,6 @@
-import { ThemePreview } from "./components/theme-preview";
-import { pageMetadata } from "./metadata";
-import { site } from "./site";
+import { ThemePreview } from "@components/theme-preview";
+import { site } from "@config/site";
+import { pageMetadata } from "@lib/metadata";
 
 export const metadata = pageMetadata({
   path: "/",

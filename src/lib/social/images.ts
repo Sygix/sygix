@@ -5,16 +5,16 @@ import { type CardWorld, worlds } from "./worlds";
 
 const files = {
   code: {
-    engraving: () => readFile(join(process.cwd(), "src/app/(site)/assets/images/hero-forge.webp")),
-    mark: () => readFile(join(process.cwd(), "src/app/(site)/assets/images/embleme-forge.webp")),
+    engraving: () => readFile(join(process.cwd(), "src/assets/images/hero-forge.webp")),
+    mark: () => readFile(join(process.cwd(), "src/assets/images/emblem-forge.webp")),
   },
   ia: {
-    engraving: () => readFile(join(process.cwd(), "src/app/(site)/assets/images/hero-ia.webp")),
-    mark: () => readFile(join(process.cwd(), "src/app/(site)/assets/images/embleme-ia.webp")),
+    engraving: () => readFile(join(process.cwd(), "src/assets/images/hero-ia.webp")),
+    mark: () => readFile(join(process.cwd(), "src/assets/images/emblem-ia.webp")),
   },
   web3: {
-    engraving: () => readFile(join(process.cwd(), "src/app/(site)/assets/images/hero-web3.webp")),
-    mark: () => readFile(join(process.cwd(), "src/app/(site)/assets/images/embleme-web3.webp")),
+    engraving: () => readFile(join(process.cwd(), "src/assets/images/hero-web3.webp")),
+    mark: () => readFile(join(process.cwd(), "src/assets/images/emblem-web3.webp")),
   },
 };
 

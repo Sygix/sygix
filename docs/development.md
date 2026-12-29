@@ -3,6 +3,16 @@
 Next.js App Router avec Turbopack réunit le site public (`src/app/(site)`)
 et Payload (`src/app/(payload)`). Seul le site charge le [thème Tailwind](theme.md).
 
+`src/app` ne contient que les routes. Le reste du site a un dossier par rôle, avec
+son alias :
+
+| Dossier          | Alias          | Contenu                                  |
+| ---------------- | -------------- | ---------------------------------------- |
+| `src/assets`     | `@assets/`     | polices, images et styles                |
+| `src/components` | `@components/` | composants                               |
+| `src/config`     | `@config/`     | identité du site                         |
+| `src/lib`        | `@lib/`        | fonctions partagées et cartes de partage |
+
 ## Environnement
 
 Avec Mise activé dans le terminal, exécuter `mise install` à la racine du
@@ -32,7 +42,8 @@ La synchronisation automatique du schéma est désactivée.
 
 `bun run build:ipfs` prépare une copie du site dans `.ipfs/` et écrit
 l'export dans `out/`. Next.js compile toutes les routes de `src/app/` : la copie
-exclut celles de Payload, qui ont besoin d'un serveur.
+exclut celles de Payload, qui ont besoin d'un serveur. Ajouter tout nouveau dossier
+du site à la liste de `scripts/build-ipfs.ts`.
 Le contenu doit être disponible à la compilation. L'export ne doit dépendre
 ni d'un serveur Payload ni d'un accès direct à PostgreSQL.
 
@@ -41,7 +52,7 @@ la compilation. Next.js l'intègre aux chemins des ressources.
 
 ## Référencement et partage
 
-Les valeurs communes sont dans [`site.ts`](../src/app/%28site%29/site.ts).
+Les valeurs communes sont dans [`site.ts`](../src/config/site.ts).
 Le layout public définit `metadataBase`, le modèle de titre et les icônes.
 Chaque page définit sa propre URL canonique et ses cartes de partage avec
 l'[API Metadata de Next.js](https://nextjs.org/docs/app/api-reference/functions/generate-metadata).

@@ -1,8 +1,9 @@
 # Thème du site
 
 Tailwind CSS v4 passe par `@tailwindcss/postcss`. Le site public utilise
-un seul fichier CSS : `src/app/(site)/assets/styles/theme.css`. Y regrouper
-le thème, les styles de base et quelques propriétés globales.
+un seul fichier CSS : `src/assets/styles/theme.css`. Y regrouper le thème,
+les styles de base et quelques propriétés globales. Tailwind lit les classes
+dans `src/app/(site)` et `src/components`.
 
 Construire les composants réutilisables uniquement avec des classes
 Tailwind. Ne pas ajouter de CSS propre à un composant ni de variable de
@@ -38,11 +39,11 @@ de l'univers actif à 45 % d'opacité.
 ## Polices et images
 
 Déclarer Cormorant Garamond, DM Sans et DM Mono avec `next/font/google`
-dans `src/app/(site)/assets/fonts/index.ts`. Next.js télécharge les fichiers
+dans `src/assets/fonts/index.ts`. Next.js télécharge les fichiers
 à la compilation et les sert avec le site. Ne versionner aucun binaire de
 police. Conserver les [licences](../public/licenses/).
 
-Ranger les images des composants dans `src/app/(site)/assets/images/`.
+Ranger les images des composants dans `src/assets/images/`.
 Les icônes du manifeste et `favicon.ico` gardent des URL stables dans
 `public/`. Les [cartes de partage](development.md#ajouter-une-page-ou-un-article)
 composent la gravure et l'emblème de leur univers avec les textes de la page.

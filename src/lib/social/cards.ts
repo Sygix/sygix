@@ -1,4 +1,4 @@
-import { site } from "../../app/(site)/site";
+import { site } from "@config/site";
 import { type CardWorld, worlds } from "./worlds";
 
 export const openGraph = { width: 1200, height: 630 };

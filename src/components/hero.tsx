@@ -1,10 +1,10 @@
+import forgeMark from "@assets/images/emblem-forge.webp";
+import iaMark from "@assets/images/emblem-ia.webp";
+import web3Mark from "@assets/images/emblem-web3.webp";
+import forge from "@assets/images/hero-forge.webp";
+import ia from "@assets/images/hero-ia.webp";
+import web3 from "@assets/images/hero-web3.webp";
 import Image from "next/image";
-import forgeMark from "../assets/images/embleme-forge.webp";
-import iaMark from "../assets/images/embleme-ia.webp";
-import web3Mark from "../assets/images/embleme-web3.webp";
-import forge from "../assets/images/hero-forge.webp";
-import ia from "../assets/images/hero-ia.webp";
-import web3 from "../assets/images/hero-web3.webp";
 import { Icon } from "./site-icon";
 
 export const worlds = [

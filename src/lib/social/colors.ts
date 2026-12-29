@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { oklchToSrgb } from "@lib/oklch";
 
-const theme = readFileSync(join(process.cwd(), "src/app/(site)/assets/styles/theme.css"), "utf8");
+const theme = readFileSync(join(process.cwd(), "src/assets/styles/theme.css"), "utf8");
 
 export const tones = {
   code: {
