@@ -1,5 +1,6 @@
 import { Cover, ThemeSamples } from "@components";
 import { site } from "@config/site";
+import { worldContents } from "@config/world-contents";
 import { pageMetadata } from "@lib/metadata";
 
 export const metadata = pageMetadata({
@@ -29,7 +30,7 @@ export default function Home() {
     <>
       <script type="application/ld+json">{JSON.stringify(website).replace(/</g, "\\u003c")}</script>
       <main id="top">
-        <Cover />
+        <Cover contents={worldContents} />
         <ThemeSamples />
       </main>
     </>

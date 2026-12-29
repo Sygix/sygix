@@ -10,7 +10,7 @@ son alias :
 | ---------------- | -------------- | ---------------------------------------- |
 | `src/assets`     | `@assets/`     | polices, images et styles                |
 | `src/components` | `@components/` | composants                               |
-| `src/config`     | `@config/`     | identité du site et univers              |
+| `src/config`     | `@config/`     | identité du site, univers et textes      |
 | `src/lib`        | `@lib/`        | fonctions partagées et cartes de partage |
 | `src/stores`     | `@stores/`     | état partagé dans le navigateur          |
 

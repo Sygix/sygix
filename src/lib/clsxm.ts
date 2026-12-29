@@ -3,7 +3,10 @@ import { extendTailwindMerge } from "tailwind-merge";
 
 const twMerge = extendTailwindMerge({
   extend: {
-    classGroups: { cursor: [{ cursor: ["newtab"] }] },
+    classGroups: {
+      "bg-image": [{ bg: ["dots", "glow", "grid", "halo"] }],
+      cursor: [{ cursor: ["newtab"] }],
+    },
     theme: {
       leading: ["display"],
       shadow: ["glow"],

@@ -1,12 +1,10 @@
-"use client";
-
-import { type World, worlds } from "@config/worlds";
+import { type WorldId, worlds } from "@config/worlds";
 import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
 
 type WorldState = {
-  world: World;
-  setWorld: (world: World) => void;
+  world: WorldId;
+  setWorld: (world: WorldId) => void;
 };
 
 const noStorage: StateStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
@@ -22,16 +20,16 @@ function browserStorage() {
 export const useWorldStore = create<WorldState>()(
   persist(
     (set) => ({
-      world: worlds[0],
+      world: "code",
       setWorld: (world) => set({ world }),
     }),
     {
       name: "sygix-world",
       storage: createJSONStorage(browserStorage),
-      partialize: ({ world }) => ({ world: world.id }),
+      partialize: ({ world }) => ({ world }),
       merge: (saved, state) => {
         const savedId = (saved as { world?: unknown } | undefined)?.world;
-        const world = worlds.find(({ id }) => id === savedId) ?? state.world;
+        const world = worlds.find(({ id }) => id === savedId)?.id ?? state.world;
         return { ...state, world };
       },
       skipHydration: true,

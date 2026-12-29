@@ -32,7 +32,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang={site.language}
-      data-world="0"
+      data-world="code"
       className={`${fonts} bg-background font-sans text-base text-foreground`}
     >
       <body>

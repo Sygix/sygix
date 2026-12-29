@@ -1,7 +1,16 @@
-import { Button, Icon, RuleEnds } from "@components/elements";
-import { worlds } from "@config/worlds";
+"use client";
+
+import { Button, Icon, RuleEnds, WorldOnly } from "@components/elements";
+import { type WorldId, worlds } from "@config/worlds";
+import { clsxm } from "@lib/clsxm";
 import { useWorldStore } from "@stores/world";
 import { ActiveMarker } from "./active-marker";
+
+const activeColors: Record<WorldId, string> = {
+  code: "code:text-primary",
+  ia: "ia:text-primary",
+  web3: "web3:text-primary",
+};
 
 export function WorldSwitcher() {
   const world = useWorldStore((state) => state.world);
@@ -14,23 +23,24 @@ export function WorldSwitcher() {
         aria-label="Univers"
         className="mx-auto flex h-20 max-w-2xl justify-between md:h-24 xl:h-28 2xl:h-32"
       >
-        {worlds.map((option) => {
-          const active = world.id === option.id;
-
-          return (
-            <Button
-              variant="secondary"
-              key={option.id}
-              aria-pressed={active}
-              onClick={() => setWorld(option)}
-              className="relative text-sm text-secondary aria-pressed:text-primary md:flex-1 md:text-lg"
-            >
-              {active && <ActiveMarker />}
-              <Icon name={option.icon} className="size-5 md:size-7" />
-              {option.name}
-            </Button>
-          );
-        })}
+        {worlds.map(({ id, name, icon }) => (
+          <Button
+            variant="secondary"
+            key={id}
+            aria-pressed={world === id}
+            onClick={() => setWorld(id)}
+            className={clsxm(
+              "relative text-sm text-secondary md:flex-1 md:text-lg",
+              activeColors[id],
+            )}
+          >
+            <WorldOnly world={id}>
+              <ActiveMarker />
+            </WorldOnly>
+            <Icon name={icon} className="size-5 md:size-7" />
+            {name}
+          </Button>
+        ))}
       </fieldset>
     </div>
   );
