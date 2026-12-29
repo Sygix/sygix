@@ -10,17 +10,23 @@ thème à usage unique comme `text-hero`.
 
 ## Couleurs
 
-Définir les couleurs en OKLCH. Les gammes `orange`, `violet` et `emerald`
-vont de `100` à `900`, du plus clair au plus sombre. L'attribut `data-world`
-de `<html>` détermine la palette et son accent :
+Définir les valeurs OKLCH dans les palettes de `theme.css`. Les tons
+neutres sont légèrement teintés. Les neuf nuances de chaque nuancier
+vont de `100` à `900`. Les nuances supplémentaires servent aux surfaces,
+aux textes et aux filets.
 
-- **Code** : `orange-400`
-- **IA** : `violet-600`
-- **Web3** : `emerald-300`
+L'attribut `data-world` de `<html>` sélectionne les alias utilisés par les
+composants. Référencer une nuance avec `var()` et, pour la transparence,
+utiliser `--alpha()` sans recopier la valeur de la couleur.
 
-Dans les composants, utiliser les alias communs aux trois univers :
-`bg-background`, `text-foreground`, `text-muted` et `border-line`.
-Pour l'accent, utiliser `text-accent` ou associer `bg-accent` à `text-on-accent`.
+| Classe                       | Code               | IA                      | Web3               |
+| ---------------------------- | ------------------ | ----------------------- | ------------------ |
+| `bg-background`              | `neutral-950`      | `violet-50`             | `emerald-950`      |
+| `text-foreground`            | `neutral-100`      | `violet-950`            | `neutral-50`       |
+| `text-secondary`             | `neutral-300`      | `neutral-700`           | `neutral-200`      |
+| `text-primary`, `bg-primary` | `orange-400`       | `violet-600`            | `emerald-300`      |
+| `text-on-primary`            | `background`       | `white`                 | `background`       |
+| `border-line`                | `white` à 18,039 % | `violet-850` à 26,667 % | `white` à 18,039 % |
 
 ## Polices et images
 

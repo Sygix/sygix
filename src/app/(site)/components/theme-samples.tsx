@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 
 const colors = [
-  ["Fond", "text-background"],
-  ["Texte", "text-foreground"],
-  ["Secondaire", "text-muted"],
-  ["Accent", "text-accent"],
-  ["Filet", "text-line"],
+  ["Fond", "bg-background"],
+  ["Texte", "bg-foreground"],
+  ["Secondaire", "bg-secondary"],
+  ["Primaire", "bg-primary"],
+  ["Filet", "bg-line"],
 ];
 
 const palettes = ["orange", "violet", "emerald"];
@@ -30,7 +30,7 @@ const measures = [
 function Heading({ numeral, title }: { numeral: string; title: string }) {
   return (
     <h2 className="mb-9 flex items-center gap-4 font-display text-5xl leading-[1.07] tracking-tight xl:text-6xl 2xl:text-7xl 3xl:text-[5.25rem]">
-      <span className="grid size-[2.25em] place-items-center rounded-full border border-accent/40 text-base tracking-normal text-accent md:text-lg lg:text-xl 2xl:text-2xl">
+      <span className="grid size-[2.25em] place-items-center rounded-full border border-primary/40 text-base tracking-normal text-primary md:text-lg lg:text-xl 2xl:text-2xl">
         {numeral}
       </span>
       {title}
@@ -56,12 +56,10 @@ function Palette({ world }: { world: number }) {
         {colors.map(([name, color], index) => (
           <div key={name}>
             <dt>
-              <span
-                className={`mb-3 block h-24 border border-line bg-[oklab(from_currentColor_l_a_b)] ${color}`}
-              />
+              <span className={`mb-3 block h-24 border border-line ${color}`} />
               {name}
             </dt>
-            <dd className="select-all font-mono text-xs leading-relaxed text-muted">
+            <dd className="select-all font-mono text-xs leading-relaxed text-secondary">
               {values[index]}
             </dd>
           </div>
@@ -71,7 +69,10 @@ function Palette({ world }: { world: number }) {
         <figcaption className="mb-3 capitalize">{palette}</figcaption>
         <div className="flex">
           {shades.map((shade, index) => (
-            <div key={shade[world]} className="flex-1 text-center text-xs text-muted md:text-sm">
+            <div
+              key={shade[world]}
+              className="flex-1 text-center text-xs text-secondary md:text-sm"
+            >
               <span className={`mb-2 block h-14 ${shade[world]}`} />
               {(index + 1) * 100}
             </div>
@@ -106,21 +107,21 @@ function Measurements() {
     <section id="mesures" className="border-t border-line py-section">
       <Heading numeral="III" title="Mesures" />
       <table className="w-full text-left max-md:text-sm">
-        <caption className="mb-6 text-left text-muted">Tailles sur cet écran</caption>
+        <caption className="mb-6 text-left text-secondary">Tailles sur cet écran</caption>
         <tbody>
           {measures.map(([title], i) => (
             <tr key={title} className="border-t border-line">
               <th scope="row" className="py-4 font-normal">
                 {title}
               </th>
-              <td className="text-right font-mono text-accent">
-                {sizes[i] ? `${sizes[i]}rem` : "—"}
+              <td className="text-right font-mono text-primary">
+                {sizes[i] ? `${sizes[i]}rem` : "…"}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-      <a className="mt-8 inline-block hover:text-accent" href="#haut">
+      <a className="mt-8 inline-block hover:text-primary" href="#haut">
         Haut de page ↑
       </a>
     </section>
@@ -135,13 +136,13 @@ export function ThemeSamples({ world }: { world: number }) {
         <section id="typographie" className="border-t border-line py-section">
           <Heading numeral="II" title="Typographie" />
           <div className="mb-5 font-display text-4xl leading-none tracking-tight lg:text-5xl xl:text-6xl 2xl:text-7xl">
-            Cormorant <em className="text-accent">Garamond</em>
+            Cormorant <em className="text-primary">Garamond</em>
           </div>
-          <p className="max-w-reading leading-relaxed text-muted">
+          <p className="max-w-reading leading-relaxed text-secondary">
             DM Sans accompagne la lecture et la navigation. Les titres en Cormorant Garamond
             associent le romain et l’italique. DM Mono distingue les valeurs techniques.
           </p>
-          <div className="mt-6 font-mono text-accent">DM Mono / 0123456789</div>
+          <div className="mt-6 font-mono text-primary">DM Mono / 0123456789</div>
         </section>
         <Measurements />
       </div>

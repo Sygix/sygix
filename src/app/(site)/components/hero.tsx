@@ -53,8 +53,8 @@ function Engraving({ world }: { world: World }) {
         md:absolute md:top-1/2 md:my-0 md:size-[50vw] md:-translate-x-1/2 md:-translate-y-[49%]
         lg:size-[min(50vw,75svh,55.9375rem)]`}
     >
-      <span className="absolute inset-[4%] -z-10 rounded-full border border-accent/19" />
-      <span className="absolute inset-[2%] -z-10 rounded-full border border-dashed border-accent/19" />
+      <span className="absolute inset-[4%] -z-10 rounded-full border border-primary/19" />
+      <span className="absolute inset-[2%] -z-10 rounded-full border border-dashed border-primary/19" />
       <Image
         src={world.image}
         alt=""
@@ -80,7 +80,7 @@ function Title({ world }: { world: World }) {
         md:mt-[0.21em] md:mb-[0.24em] md:-ml-[0.04em] ${typography}`}
     >
       {world.title[0]}{" "}
-      <em className={`tracking-[-0.038em] text-accent ${isWeb3 ? "block" : "md:block"}`}>
+      <em className={`tracking-[-0.038em] text-primary ${isWeb3 ? "block" : "md:block"}`}>
         {world.title[1]}
       </em>
     </h1>
@@ -97,7 +97,7 @@ function Actions({ world }: { world: World }) {
   return (
     <div className="mt-5 flex items-center justify-center gap-[clamp(1.25rem,2.5vw,2.75rem)] max-lg:text-sm md:mt-[clamp(1.625rem,4.2svh,3.375rem)] md:justify-start">
       <a
-        className={`flex min-h-12 items-center gap-2.5 bg-accent px-4 font-bold text-on-accent
+        className={`flex min-h-12 items-center gap-2.5 bg-primary px-4 font-bold text-on-primary
           hover:bg-foreground hover:text-background focus-visible:bg-foreground focus-visible:text-background
           lg:min-h-14 lg:px-6 ${buttonShapes[world.name]}`}
         href="#palette"
@@ -106,7 +106,7 @@ function Actions({ world }: { world: World }) {
         Voir la palette
       </a>
       <a
-        className="flex min-h-target items-center gap-2.5 hover:text-accent"
+        className="flex min-h-target items-center gap-2.5 hover:text-primary"
         href="https://github.com/Sygix"
       >
         <Icon name="github" className="size-5" />
@@ -126,7 +126,7 @@ export function Hero({ world }: { world: World }) {
         <div aria-live="polite" aria-atomic="true">
           <p
             id="role"
-            className="flex items-center justify-center gap-2 text-xs leading-[1.4] font-bold tracking-[0.105em] text-accent uppercase md:justify-start md:gap-3 md:tracking-[0.13em]"
+            className="flex items-center justify-center gap-2 text-xs leading-[1.4] font-bold tracking-[0.105em] text-primary uppercase md:justify-start md:gap-3 md:tracking-[0.13em]"
           >
             <Icon name="sun" className="size-4 md:size-6" />
             {world.role}
@@ -134,7 +134,7 @@ export function Hero({ world }: { world: World }) {
           <Title world={world} />
           <p
             id="intro"
-            className="mx-auto max-w-[27em] leading-[1.43] tracking-[-0.012em] text-balance text-muted md:mx-0 md:max-w-[23em] md:leading-[1.55] md:text-pretty"
+            className="mx-auto max-w-[27em] leading-[1.43] tracking-[-0.012em] text-balance text-secondary md:mx-0 md:max-w-[23em] md:leading-[1.55] md:text-pretty"
           >
             {world.intro}
           </p>

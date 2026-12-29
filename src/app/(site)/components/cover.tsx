@@ -10,15 +10,15 @@ type CoverProps = {
 function Backdrop({ world }: { world: World }) {
   const light =
     world.name === "IA"
-      ? "bg-[radial-gradient(ellipse_at_22%_55%,white,transparent_55%),linear-gradient(120deg,transparent_35%,var(--color-accent)_360%)]"
-      : "bg-radial-[ellipse_at_80%_60%] from-accent/8 to-transparent to-58%";
+      ? "bg-[radial-gradient(ellipse_at_22%_55%,var(--color-white),transparent_55%),linear-gradient(120deg,transparent_35%,var(--color-primary)_360%)]"
+      : "bg-radial-[ellipse_at_80%_60%] from-primary/8 to-transparent to-58%";
 
   const texture =
     world.name === "Web3"
-      ? `text-accent/12 bg-size-[3.5rem_3.5rem]
+      ? `text-primary/12 bg-size-[3.5rem_3.5rem]
          bg-[linear-gradient(to_right,currentColor_0.0625rem,transparent_0.0625rem),linear-gradient(to_bottom,currentColor_0.0625rem,transparent_0.0625rem)]
          mask-[radial-gradient(ellipse_at_85%_50%,black,transparent_75%)]`
-      : `text-accent/15 bg-size-[0.4375rem_0.4375rem]
+      : `text-primary/15 bg-size-[0.4375rem_0.4375rem]
          bg-[radial-gradient(currentColor_0.0375rem,transparent_0.0625rem)]
          mask-[linear-gradient(120deg,black,transparent_20%_65%,black)]`;
 
@@ -71,9 +71,9 @@ function Header({ world }: { world: World }) {
           <a
             key={href}
             href={href}
-            className="flex min-h-target items-center gap-[0.6rem] hover:text-accent max-md:last:hidden"
+            className="flex min-h-target items-center gap-[0.6rem] hover:text-primary max-md:last:hidden"
           >
-            <span className="hidden font-display text-accent md:inline">{numeral}</span>
+            <span className="hidden font-display text-primary md:inline">{numeral}</span>
             {label}
           </a>
         ))}
@@ -87,9 +87,9 @@ function ActiveMarker() {
   return (
     <span
       aria-hidden="true"
-      className="absolute -top-0.25 flex h-0.5 w-4/5 items-center justify-center bg-current shadow-[0_0_0.9375rem] shadow-accent/45"
+      className="absolute -top-0.25 flex h-0.5 w-4/5 items-center justify-center bg-current shadow-[0_0_0.9375rem] shadow-primary/45"
     >
-      <span className="size-2 rotate-45 bg-current shadow-[0_0_0.9375rem] shadow-accent/45" />
+      <span className="size-2 rotate-45 bg-current shadow-[0_0_0.9375rem] shadow-primary/45" />
     </span>
   );
 }
@@ -108,7 +108,7 @@ function WorldSwitcher({ active, onChange }: CoverProps) {
             key={name}
             aria-pressed={active === index}
             onClick={() => onChange(index)}
-            className="relative flex min-h-target items-center justify-center gap-2.5 text-sm text-muted hover:text-accent aria-pressed:text-accent md:flex-1 md:text-lg"
+            className="relative flex min-h-target items-center justify-center gap-2.5 text-sm text-secondary hover:text-primary aria-pressed:text-primary md:flex-1 md:text-lg"
           >
             {active === index && <ActiveMarker />}
             <Icon name={icon} className="size-5 md:size-7" />

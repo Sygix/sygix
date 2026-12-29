@@ -12,6 +12,14 @@
   --breakpoint-3xl: 120rem;
   --breakpoint-4xl: 160rem;
 
+  --color-white: oklch(100% 0 0);
+  --color-neutral-50: oklch(97.94% 0.02857 172.1);
+  --color-neutral-100: oklch(95.488% 0.02329 82.121);
+  --color-neutral-200: oklch(82.14% 0.02867 176.88);
+  --color-neutral-300: oklch(79.414% 0.01128 76.582);
+  --color-neutral-700: oklch(39.56% 0.05222 294.249);
+  --color-neutral-950: oklch(14.559% 0.0028 68.551);
+
   --color-orange-100: oklch(95.816% 0.04834 87.57);
   --color-orange-200: oklch(86.724% 0.09523 65.508);
   --color-orange-300: oklch(80.183% 0.13615 58.358);
@@ -22,6 +30,7 @@
   --color-orange-800: oklch(30.994% 0.0798 44.003);
   --color-orange-900: oklch(18.506% 0.04009 44.052);
 
+  --color-violet-50: oklch(93.362% 0.03529 294.527);
   --color-violet-100: oklch(88.477% 0.06577 299.646);
   --color-violet-200: oklch(80.082% 0.1057 298.889);
   --color-violet-300: oklch(71.822% 0.13773 297.362);
@@ -30,7 +39,9 @@
   --color-violet-600: oklch(46.025% 0.21677 291.038);
   --color-violet-700: oklch(39.739% 0.19209 289.701);
   --color-violet-800: oklch(32.164% 0.15406 289.72);
+  --color-violet-850: oklch(26.033% 0.09757 289.328);
   --color-violet-900: oklch(25.048% 0.10615 294.359);
+  --color-violet-950: oklch(22.918% 0.08475 288.646);
 
   --color-emerald-100: oklch(98.573% 0.0205 161.496);
   --color-emerald-200: oklch(93.212% 0.1023 166.806);
@@ -41,13 +52,14 @@
   --color-emerald-700: oklch(45.123% 0.09973 160.132);
   --color-emerald-800: oklch(32.687% 0.06733 162.42);
   --color-emerald-900: oklch(18.733% 0.03451 167.38);
+  --color-emerald-950: oklch(15.533% 0.02004 189.22);
 
-  --color-background: oklch(14.559% 0.0028 68.551);
-  --color-foreground: oklch(95.488% 0.02329 82.121);
-  --color-muted: oklch(79.414% 0.01128 76.582);
-  --color-line: oklch(100% 0 0 / 18.039%);
-  --color-accent: var(--color-orange-400);
-  --color-on-accent: var(--color-background);
+  --color-background: var(--color-neutral-950);
+  --color-foreground: var(--color-neutral-100);
+  --color-primary: var(--color-orange-400);
+  --color-on-primary: var(--color-background);
+  --color-secondary: var(--color-neutral-300);
+  --color-line: --alpha(var(--color-white) / 18.039%);
 
   --container-shell: 96.25rem;
   --container-content: 78.75rem;
@@ -72,27 +84,27 @@
 
   :root[data-world="1"] {
     color-scheme: light;
-    --color-background: oklch(93.362% 0.03529 294.527);
-    --color-foreground: oklch(22.918% 0.08475 288.646);
-    --color-muted: oklch(39.56% 0.05222 294.249);
-    --color-line: oklch(26.033% 0.09757 289.328 / 26.667%);
-    --color-accent: var(--color-violet-600);
-    --color-on-accent: oklch(100% 0 0);
+    --color-background: var(--color-violet-50);
+    --color-foreground: var(--color-violet-950);
+    --color-primary: var(--color-violet-600);
+    --color-on-primary: var(--color-white);
+    --color-secondary: var(--color-neutral-700);
+    --color-line: --alpha(var(--color-violet-850) / 26.667%);
   }
 
   :root[data-world="2"] {
-    --color-background: oklch(15.533% 0.02004 189.22);
-    --color-foreground: oklch(97.94% 0.02857 172.1);
-    --color-muted: oklch(82.14% 0.02867 176.88);
-    --color-accent: var(--color-emerald-300);
+    --color-background: var(--color-emerald-950);
+    --color-foreground: var(--color-neutral-50);
+    --color-primary: var(--color-emerald-300);
+    --color-secondary: var(--color-neutral-200);
   }
 
   ::selection {
-    @apply bg-accent text-on-accent;
+    @apply bg-primary text-on-primary;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-4 outline-accent;
+    @apply outline-2 outline-offset-4 outline-primary;
   }
 
   button {

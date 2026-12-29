@@ -2,6 +2,8 @@
 
 Sygix choisit les technologies du projet. Demander son accord avant d'en
 ajouter ou d'en remplacer une. Rédiger la documentation en français.
+Les agents IA ne doivent jamais utiliser de tiret cadratin (U+2014) dans
+les textes rédigés, y compris les titres, métadonnées et descriptions de PR.
 
 ## Développement
 
