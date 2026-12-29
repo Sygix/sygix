@@ -1,43 +1,34 @@
-"use client";
+import { ThemePreview } from "./components/theme-preview";
+import { pageMetadata } from "./metadata";
+import { site } from "./site";
 
-import { useEffect, useState } from "react";
-import { Cover } from "./components/cover";
-import { worlds } from "./components/hero";
-import { ThemeSamples } from "./components/theme-samples";
+export const metadata = pageMetadata({
+  path: "/",
+  type: "website",
+  title: site.title,
+  description: site.description,
+});
 
-function applyWorld(index: number) {
-  document.documentElement.dataset.world = String(index);
-}
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.name,
+  url: site.url.href,
+  inLanguage: site.language,
+  description: site.description,
+  author: {
+    "@type": "Person",
+    name: site.name,
+    jobTitle: "Développeur full-stack",
+    sameAs: ["https://github.com/Sygix", "https://gitlab.com/Sygix"],
+  },
+};
 
 export default function Home() {
-  const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    try {
-      const saved = Number(sessionStorage.getItem("sygix-world"));
-      if (worlds[saved]) {
-        applyWorld(saved);
-        setActive(saved);
-      }
-    } catch {
-      // Le stockage de session peut être bloqué en navigation privée.
-    }
-  }, []);
-
-  function changeWorld(index: number) {
-    applyWorld(index);
-    setActive(index);
-    try {
-      sessionStorage.setItem("sygix-world", String(index));
-    } catch {
-      // L’univers choisi reste actif sur cette page.
-    }
-  }
-
   return (
-    <main id="haut">
-      <Cover active={active} onChange={changeWorld} />
-      <ThemeSamples world={active} />
-    </main>
+    <>
+      <script type="application/ld+json">{JSON.stringify(website).replace(/</g, "\\u003c")}</script>
+      <ThemePreview />
+    </>
   );
 }

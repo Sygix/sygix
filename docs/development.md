@@ -39,6 +39,23 @@ ni d'un serveur Payload ni d'un accès direct à PostgreSQL.
 Si un préfixe de chemin est nécessaire, définir `IPFS_BASE_PATH` avant
 la compilation. Next.js l'intègre aux chemins des ressources.
 
+## Référencement et partage
+
+Les valeurs communes sont dans [`site.ts`](../src/app/%28site%29/site.ts).
+Le layout public définit `metadataBase` et le modèle de titre.
+Chaque page définit sa propre URL canonique avec
+l'[API Metadata de Next.js](https://nextjs.org/docs/app/api-reference/functions/generate-metadata).
+L'accueil fournit aussi les données structurées `WebSite` et `Person` en
+[JSON-LD](https://nextjs.org/docs/app/guides/json-ld).
+
+L'export IPFS conserve les URL publiques pour le référencement.
+
+### Ajouter une page ou un article
+
+Dans le `page.tsx`, exporter `pageMetadata({ path, type, title, description })`
+comme `metadata`, ou renvoyer le même résultat depuis `generateMetadata`
+pour une route paramétrée. Utiliser les mêmes données pour le contenu.
+
 ## Contrôles
 
 - `bun run check` : vérifier le code et son formatage avec Biome.
