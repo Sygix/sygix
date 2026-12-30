@@ -39,6 +39,10 @@ Après une modification des collections, exécuter `bun run generate`, puis
 l'appliquer avec `bun run migrate` et versionner les fichiers générés.
 La synchronisation automatique du schéma est désactivée.
 
+`withPayload` ajoute à toutes les routes des en-têtes qui servent au thème de
+l'administration. Avec `Critical-CH`, Chrome refait la première requête de
+chaque visite. `next.config.ts` limite donc ces en-têtes à `/admin`.
+
 ## Export IPFS
 
 `bun run build:ipfs` prépare une copie du site dans `.ipfs/` et écrit
