@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
-@source "../../";
+@source "../../app/(site)";
+@source "../../components";
 
 @theme inline {
   --font-display: var(--cormorant), Georgia, serif;
@@ -63,25 +64,24 @@
 
   --shadow-glow: 0 0 0.9375rem --alpha(var(--color-primary) / 45%);
 
-  --container-shell: 96.25rem;
-  --container-content: 78.75rem;
-  --container-reading: 45.9375rem;
-  --spacing-target: 2.75rem;
-  --spacing-section: clamp(4.125rem, 7vw, 7.25rem);
-  --spacing-gutter: 5.7vw;
+  --text-10xl: 10rem;
+  --text-11xl: 12rem;
+  --leading-display: 0.875;
+
+  --spacing-section: clamp(4rem, 7vw, 7rem);
+  --spacing-gutter: min(6vw, 8rem);
+}
+
+@utility cursor-newtab {
+  cursor:
+    url("../images/new-tab.svg") 10 10,
+    url("../images/new-tab.png") 10 10,
+    pointer;
 }
 
 @layer base {
   :root {
     color-scheme: dark;
-
-    @variant md {
-      --spacing-gutter: 5vw;
-    }
-
-    @variant lg {
-      --spacing-gutter: min(6.6vw, 8.75rem);
-    }
   }
 
   :root[data-world="1"] {

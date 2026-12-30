@@ -1,6 +1,6 @@
-import { ThemePreview } from "./components/theme-preview";
-import { pageMetadata } from "./metadata";
-import { site } from "./site";
+import { Cover, ThemeSamples } from "@components";
+import { site } from "@config/site";
+import { pageMetadata } from "@lib/metadata";
 
 export const metadata = pageMetadata({
   path: "/",
@@ -28,7 +28,10 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json">{JSON.stringify(website).replace(/</g, "\\u003c")}</script>
-      <ThemePreview />
+      <main id="top">
+        <Cover />
+        <ThemeSamples />
+      </main>
     </>
   );
 }

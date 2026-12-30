@@ -8,4 +8,5 @@ export const site = {
   locale: "fr_FR",
   twitter: "@sygix_off",
   themeColor: "oklch(14.559% 0.0028 68.551)",
+  newTabNotice: "nouvel onglet",
 };

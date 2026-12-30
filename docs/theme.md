@@ -1,12 +1,54 @@
 # Thème du site
 
 Tailwind CSS v4 passe par `@tailwindcss/postcss`. Le site public utilise
-un seul fichier CSS : `src/app/(site)/assets/styles/theme.css`. Y regrouper
-le thème, les styles de base et quelques propriétés globales.
+un seul fichier CSS : `src/assets/styles/theme.css`. Y regrouper le thème,
+les styles de base et quelques propriétés globales. Tailwind lit les classes
+dans `src/app/(site)` et `src/components`.
 
 Construire les composants réutilisables uniquement avec des classes
 Tailwind. Ne pas ajouter de CSS propre à un composant ni de variable de
 thème à usage unique comme `text-hero`.
+
+## Composants
+
+Créer un dossier par composant dans `src/components/`.
+Garder les éléments propres à un composant dans son dossier, avec un
+fichier par élément. Par exemple, `sections/hero/` regroupe le héros, son
+titre, sa gravure et ses actions. Réexporter les composants partagés
+depuis les `index.ts` de `components`, `sections` et `elements`. Dans un
+même dossier, importer les fichiers voisins avec `./` pour éviter les cycles.
+Ailleurs, utiliser l'[alias du dossier](development.md), comme `@components/`.
+
+```tsx
+import { ButtonLink, Icon, Text } from "@components/elements";
+```
+
+- `UnstyledButton` conserve les attributs natifs et prend `type="button"`
+  par défaut. `Button` ajoute les variantes `primary` et `secondary`.
+- `UnstyledLink` choisit la balise selon l'URL. Une page du site passe par
+  `next/link`. Une ancre `#` et une URL complète (`https:`, `mailto:`)
+  rendent un `<a>` natif : le focus suit alors la cible de l'ancre. Les liens
+  `http` et `https` s'ouvrent dans un nouvel onglet. `openNewTab` force ou
+  désactive ce choix. Un nouvel onglet est signalé par le curseur
+  `cursor-newtab` et, pour les lecteurs d'écran, par `site.newTabNotice`, ajouté
+  au texte du lien ou à son `aria-label`. `ButtonLink` reste un lien et partage
+  les variantes et les formes de `Button` via `useButtonClasses`.
+- `UnstyledText` rend un `span` ou un paragraphe avec `as="p"`. `Text`
+  ajoute les variantes `default`, `primary` et `secondary`. `UnderlinedText`
+  souligne le texte en permanence ou au survol avec `underline="hover"`.
+
+Utiliser `clsxm` pour combiner les classes conditionnelles et résoudre
+les conflits Tailwind. Placer `className` en dernier pour laisser le
+composant appelant personnaliser le résultat. Garder une simple chaîne
+pour les classes fixes.
+
+Les données des univers sont dans `worlds.ts`. Le store Zustand
+`useWorldStore` expose `world` et `setWorld`. Son middleware `persist` garde le
+choix dans `localStorage` pour la visite suivante. `WorldSync` le relit après
+l'hydratation, puis répercute chaque changement sur `data-world`. Une valeur
+inconnue est ignorée. Si le navigateur bloque le stockage, le choix reste actif
+sur la page.
+Le rendu initial utilise Code, y compris dans l'export statique.
 
 ## Couleurs
 
@@ -38,11 +80,11 @@ de l'univers actif à 45 % d'opacité.
 ## Polices et images
 
 Déclarer Cormorant Garamond, DM Sans et DM Mono avec `next/font/google`
-dans `src/app/(site)/assets/fonts/index.ts`. Next.js télécharge les fichiers
+dans `src/assets/fonts/index.ts`. Next.js télécharge les fichiers
 à la compilation et les sert avec le site. Ne versionner aucun binaire de
 police. Conserver les [licences](../public/licenses/).
 
-Ranger les images des composants dans `src/app/(site)/assets/images/`.
+Ranger les images des composants dans `src/assets/images/`.
 Les icônes du manifeste et `favicon.ico` gardent des URL stables dans
 `public/`. Les [cartes de partage](development.md#ajouter-une-page-ou-un-article)
 composent la gravure et l'emblème de leur univers avec les textes de la page.
@@ -56,10 +98,19 @@ Le [layout public](../src/app/%28site%29/layout.tsx) applique `font-sans`,
 texte et l'introduction héritent de 1 rem à toutes les largeurs. Garder la
 taille racine définie par le navigateur.
 
-Exprimer les tailles de texte en `rem` avec les classes Tailwind. Partir de
-la plus petite largeur puis utiliser les préfixes Tailwind. Le héros passe
-à deux colonnes à `md`. Garder les marges et les images fluides. Utiliser
-des unités relatives, sans seuils arbitraires ni variantes par appareil.
+Privilégier les échelles natives de Tailwind pour les tailles, les espacements
+et les largeurs. Choisir le palier le plus proche de la maquette. Réserver les
+valeurs entre crochets aux besoins sans équivalent, comme les motifs de fond,
+les masques SVG, la découpe du bouton Code ou `env(safe-area-inset-bottom)`.
+
+Exprimer les tailles de texte en `rem`. Pour les grands titres, `text-10xl`
+(10 rem) et `text-11xl` (12 rem) prolongent l'échelle après `text-9xl`.
+`leading-display` resserre les lignes des grands titres en Cormorant Garamond.
+
+Partir de la plus petite largeur puis utiliser les préfixes Tailwind, sans
+seuils arbitraires ni variantes par appareil. La gravure occupe l'espace
+disponible au-dessus du texte. À partir de `md`, la grille du héros lui
+réserve une colonne. `aspect-square` conserve ses proportions.
 
 | Préfixe                 | `xs` | `sm` | `md` | `lg` | `xl` | `2xl` | `3xl` | `4xl` |
 | ----------------------- | ---- | ---- | ---- | ---- | ---- | ----- | ----- | ----- |
