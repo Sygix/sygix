@@ -141,6 +141,21 @@ composent la gravure et l'emblème de leur univers avec les textes de la page.
 Le rendu produit un PNG de 1200 × 630 pour Open Graph et de 1200 × 600
 pour Twitter/X.
 
+Les gravures du héros passent par `next/image` en qualité 90. Chaque
+`hero-*-blur.svg` contient une miniature WebP de 32 px, floutée et affichée
+pendant le chargement. Le flou automatique de Next.js noircit les zones
+transparentes. `PlaceholderScript` retire la miniature des images de
+`next/image` dès qu'elles sont prêtes, sans attendre l'hydratation. Quand une
+gravure change, refaire les miniatures avec `bun run generate:thumbnails`.
+
+Les gravures restent en `loading="lazy"` : le navigateur ne télécharge que celle
+de l'univers affiché, au prix d'un départ un peu plus tardif. L'export IPFS n'a pas
+de serveur pour redimensionner les images et sert donc les gravures d'origine.
+
+L'emblème du header s'affiche jusqu'à 80 px. Avec `width={120}`, `next/image`
+sert un fichier de 128 px, ou de 256 px sur un écran dense, pour garder ses
+détails nets.
+
 ## Mise en page
 
 Le [layout public](../src/app/%28site%29/layout.tsx) applique `font-sans`,

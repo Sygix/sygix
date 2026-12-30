@@ -16,7 +16,7 @@ export function Header() {
       >
         <EachWorld>
           {({ mark }) => (
-            <Image src={mark} unoptimized alt="" className="h-auto w-14 lg:w-16 2xl:w-20" />
+            <Image src={mark} width={120} alt="" className="h-auto w-14 lg:w-16 2xl:w-20" />
           )}
         </EachWorld>
         Sygix

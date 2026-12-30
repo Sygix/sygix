@@ -1,5 +1,11 @@
+import codeBlur from "@assets/images/hero-forge-blur.svg" with { type: "text" };
+import iaBlur from "@assets/images/hero-ia-blur.svg" with { type: "text" };
+import web3Blur from "@assets/images/hero-web3-blur.svg" with { type: "text" };
 import { EachWorld } from "@components/elements";
+import type { WorldId } from "@config/worlds";
 import Image from "next/image";
+
+const blurs: Record<WorldId, string> = { code: codeBlur, ia: iaBlur, web3: web3Blur };
 
 export function HeroEngraving() {
   return (
@@ -11,11 +17,15 @@ export function HeroEngraving() {
         <span className="absolute inset-0 -z-10 scale-90 rounded-full border border-primary/20" />
         <span className="absolute inset-0 -z-10 scale-95 rounded-full border border-dashed border-primary/20" />
         <EachWorld>
-          {({ image }) => (
+          {({ id, image }) => (
             <Image
               src={image}
               alt=""
-              unoptimized
+              quality={90}
+              sizes="(min-width: 109rem) 48rem, (min-width: 48rem) 44vw, 88vw"
+              fetchPriority="high"
+              suppressHydrationWarning
+              placeholder={`data:image/svg+xml,${encodeURIComponent(blurs[id])}`}
               className="size-full mask-x-from-95% mask-t-from-98% mask-b-from-90%"
             />
           )}
