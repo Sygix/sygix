@@ -84,6 +84,15 @@ reste actif sur la page.
 car le manifeste et la balise `theme-color` de Next.js ne lisent pas le CSS. Les
 modifier ensemble.
 
+## Défilement
+
+`SmoothScroll` active Lenis dans le layout public pour la molette, le clavier
+et les ancres. Le défilement reste natif au doigt, dans les zones à défilement
+interne et quand le visiteur réduit les animations. Dans ce dernier cas, Lenis est
+détruit : son option `respectReducedMotion` coupe l'animation, mais laisse le
+défilement géré par JavaScript. Un retour arrière arrête l'animation en cours pour
+garder la position restaurée par le navigateur.
+
 ## Couleurs
 
 Définir les valeurs OKLCH dans les palettes de `theme.css`. Les tons
