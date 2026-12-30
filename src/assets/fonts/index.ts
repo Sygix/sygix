@@ -4,6 +4,7 @@ const display = Cormorant_Garamond({
   subsets: ["latin"],
   style: ["normal", "italic"],
   variable: "--cormorant",
+  adjustFontFallback: false,
 });
 
 const sans = DM_Sans({

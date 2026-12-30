@@ -143,6 +143,15 @@ dans `src/assets/fonts/index.ts`. Next.js télécharge les fichiers
 à la compilation et les sert avec le site. Ne versionner aucun binaire de
 police. Conserver les [licences](../public/licenses/).
 
+En attendant Cormorant Garamond, `Cormorant Times` et `Cormorant Noto` donnent
+sa largeur à la police du système : Times New Roman ou Liberation Serif, sinon
+Noto Serif sur Android. Le titre garde ainsi le même nombre de lignes et la
+page ne saute pas. Le repli automatique de `next/font` ne connaît que Times New
+Roman et n'a pas de réglage pour l'italique, d'où `adjustFontFallback: false`.
+Si la police des titres change, recalculer `size-adjust` (largeur de la police
+divisée par celle du repli), puis `ascent-override` et `descent-override`
+(métriques de la police divisées par `size-adjust`).
+
 Ranger les images des composants dans `src/assets/images/`.
 Les icônes du manifeste et `favicon.ico` gardent des URL stables dans
 `public/`. Les [cartes de partage](development.md#ajouter-une-page-ou-un-article)

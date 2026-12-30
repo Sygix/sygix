@@ -7,8 +7,46 @@
 @custom-variant ia (&:where([data-world="ia"], [data-world="ia"] *));
 @custom-variant web3 (&:where([data-world="web3"], [data-world="web3"] *));
 
+@font-face {
+  font-family: "Cormorant Times";
+  src: local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 95.5%;
+  ascent-override: 96.8%;
+  descent-override: 30.1%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Cormorant Times";
+  font-style: italic;
+  src: local("Times New Roman Italic"), local("Liberation Serif Italic");
+  size-adjust: 83.5%;
+  ascent-override: 110.7%;
+  descent-override: 34.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Cormorant Noto";
+  src: local("Noto Serif");
+  size-adjust: 83%;
+  ascent-override: 111.3%;
+  descent-override: 34.6%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Cormorant Noto";
+  font-style: italic;
+  src: local("Noto Serif Italic");
+  size-adjust: 74%;
+  ascent-override: 124.9%;
+  descent-override: 38.8%;
+  line-gap-override: 0%;
+}
+
 @theme inline {
-  --font-display: var(--cormorant), Georgia, serif;
+  --font-display: var(--cormorant), "Cormorant Times", "Cormorant Noto", Georgia, serif;
   --font-sans: var(--dm-sans), sans-serif;
   --font-mono: var(--dm-mono), monospace;
 }
