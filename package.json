@@ -13,6 +13,7 @@
     "build:ipfs": "bun scripts/build-ipfs.ts",
     "start": "next start",
     "check": "biome check .",
+    "preview:cards": "bun scripts/preview-cards.ts",
     "format": "biome format --write .",
     "typecheck": "next typegen && tsc --noEmit",
     "payload": "payload",

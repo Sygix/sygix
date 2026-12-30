@@ -116,6 +116,9 @@ Le moteur a d'autres limites, traitées dans `src/lib/social/` :
   `bun run format` réécrit les fichiers pour corriger le formatage.
 - `bun run typecheck` : générer les types des routes et vérifier le projet
   en TypeScript strict, configurations et scripts compris.
+- `bun run preview:cards` : écrire dans `.cards/` l'accueil, un titre long et un
+  article de test, dans les trois univers et les deux formats, pour les regarder.
+  Ce script temporaire partira quand de vrais articles existeront.
 - `bun run build` : vérifier la compilation complète avec Payload.
 - `bun run build:ipfs` : vérifier séparément l'export statique et contrôler
   que `out/` contient les ressources du site sans les routes Payload.
