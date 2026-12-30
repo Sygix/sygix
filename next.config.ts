@@ -1,11 +1,13 @@
 import { resolve } from "node:path";
 import type { NextConfig } from "next";
+import { version } from "./package.json";
 
 export default async function nextConfig(): Promise<NextConfig> {
   if (process.env.IPFS_EXPORT === "1") {
     return {
       agentRules: false,
       output: "export",
+      generateBuildId: () => version,
       trailingSlash: true,
       images: { unoptimized: true },
       turbopack: { root: resolve("..") },

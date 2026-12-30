@@ -2,6 +2,7 @@ import { fonts } from "@assets/fonts";
 import favicon from "@assets/images/favicon.png";
 import { PlaceholderScript, SmoothScroll, WorldScript, WorldSync } from "@components";
 import { site } from "@config/site";
+import { version } from "@config/version";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@assets/styles/theme.css";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
+  other: { version },
   icons: {
     icon: [
       { url: `${basePath}/favicon.ico`, type: "image/x-icon", sizes: "16x16 32x32 48x48" },
