@@ -1,5 +1,4 @@
-import { RuleEnds, UnstyledLink } from "@components/elements";
-import { useWorldStore } from "@stores/world";
+import { EachWorld, RuleEnds, UnstyledLink } from "@components/elements";
 import Image from "next/image";
 
 const links = [
@@ -9,15 +8,17 @@ const links = [
 ];
 
 export function Header() {
-  const world = useWorldStore((state) => state.world);
-
   return (
     <header className="relative flex min-h-16 items-center justify-between border-b border-line md:min-h-20 xl:min-h-24 2xl:min-h-28">
       <UnstyledLink
         href="#top"
         className="flex items-center gap-2 font-display text-3xl leading-none font-bold tracking-tighter lg:text-4xl 2xl:text-5xl"
       >
-        <Image src={world.mark} unoptimized alt="" className="h-auto w-14 lg:w-16 2xl:w-20" />
+        <EachWorld>
+          {({ mark }) => (
+            <Image src={mark} unoptimized alt="" className="h-auto w-14 lg:w-16 2xl:w-20" />
+          )}
+        </EachWorld>
         Sygix
       </UnstyledLink>
       <nav aria-label="Thème" className="flex gap-4 max-md:text-sm lg:gap-10 xl:gap-14 2xl:gap-16">

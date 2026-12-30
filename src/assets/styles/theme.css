@@ -2,6 +2,10 @@
 @source "../../app/(site)";
 @source "../../components";
 
+@custom-variant code (&:where([data-world="code"], [data-world="code"] *));
+@custom-variant ia (&:where([data-world="ia"], [data-world="ia"] *));
+@custom-variant web3 (&:where([data-world="web3"], [data-world="web3"] *));
+
 @theme inline {
   --font-display: var(--cormorant), Georgia, serif;
   --font-sans: var(--dm-sans), sans-serif;
@@ -72,6 +76,33 @@
   --spacing-gutter: min(6vw, 8rem);
 }
 
+@utility bg-glow {
+  @apply bg-radial-[ellipse_at_80%_60%] from-primary/8 to-transparent to-58%;
+}
+
+@utility bg-halo {
+  background-image:
+    radial-gradient(ellipse at 22% 55%, var(--color-white), transparent 55%),
+    linear-gradient(120deg, transparent 35%, var(--color-primary) 360%);
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(
+    --alpha(var(--color-primary) / 15%) 0.0375rem,
+    transparent 0.0625rem
+  );
+  background-size: 0.4375rem 0.4375rem;
+  mask-image: linear-gradient(120deg, black, transparent 20% 65%, black);
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, --alpha(var(--color-primary) / 12%) 0.0625rem, transparent 0.0625rem),
+    linear-gradient(to bottom, --alpha(var(--color-primary) / 12%) 0.0625rem, transparent 0.0625rem);
+  background-size: 3.5rem 3.5rem;
+  mask-image: radial-gradient(ellipse at 85% 50%, black, transparent 75%);
+}
+
 @utility cursor-newtab {
   cursor:
     url("../images/new-tab.svg") 10 10,
@@ -84,7 +115,7 @@
     color-scheme: dark;
   }
 
-  :root[data-world="1"] {
+  :root[data-world="ia"] {
     color-scheme: light;
     --color-background: var(--color-violet-50);
     --color-foreground: var(--color-violet-950);
@@ -94,7 +125,7 @@
     --color-line: --alpha(var(--color-violet-850) / 26.667%);
   }
 
-  :root[data-world="2"] {
+  :root[data-world="web3"] {
     --color-background: var(--color-emerald-950);
     --color-foreground: var(--color-neutral-50);
     --color-primary: var(--color-emerald-300);

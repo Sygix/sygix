@@ -23,6 +23,9 @@ Ailleurs, utiliser l'[alias du dossier](development.md), comme `@components/`.
 import { ButtonLink, Icon, Text } from "@components/elements";
 ```
 
+Les composants sont rendus sur le serveur. Réserver `"use client"` à ceux
+qui utilisent un état, un effet ou un événement.
+
 - `UnstyledButton` conserve les attributs natifs et prend `type="button"`
   par défaut. `Button` ajoute les variantes `primary` et `secondary`.
 - `UnstyledLink` choisit la balise selon l'URL. Une page du site passe par
@@ -32,7 +35,7 @@ import { ButtonLink, Icon, Text } from "@components/elements";
   désactive ce choix. Un nouvel onglet est signalé par le curseur
   `cursor-newtab` et, pour les lecteurs d'écran, par `site.newTabNotice`, ajouté
   au texte du lien ou à son `aria-label`. `ButtonLink` reste un lien et partage
-  les variantes et les formes de `Button` via `useButtonClasses`.
+  les variantes et les formes de `Button` via `buttonClasses`.
 - `UnstyledText` rend un `span` ou un paragraphe avec `as="p"`. `Text`
   ajoute les variantes `default`, `primary` et `secondary`. `UnderlinedText`
   souligne le texte en permanence ou au survol avec `underline="hover"`.
@@ -42,13 +45,44 @@ les conflits Tailwind. Placer `className` en dernier pour laisser le
 composant appelant personnaliser le résultat. Garder une simple chaîne
 pour les classes fixes.
 
-Les données des univers sont dans `worlds.ts`. Le store Zustand
-`useWorldStore` expose `world` et `setWorld`. Son middleware `persist` garde le
-choix dans `localStorage` pour la visite suivante. `WorldSync` le relit après
-l'hydratation, puis répercute chaque changement sur `data-world`. Une valeur
-inconnue est ignorée. Si le navigateur bloque le stockage, le choix reste actif
-sur la page.
-Le rendu initial utilise Code, y compris dans l'export statique.
+## Univers
+
+L'attribut `data-world` de `<html>` vaut `code`, `ia` ou `web3`. Les variantes
+Tailwind du même nom adaptent les classes à l'univers actif. Les placer avant
+les préfixes de largeur, par exemple `ia:md:pl-6`.
+
+Le HTML statique contient les trois univers et le CSS affiche l'actif.
+`EachWorld` rend un contenu par univers, suivi d'une espace pour ne pas coller
+leurs textes dans le HTML. `WorldOnly` réserve le sien à un seul univers. Écrire
+le balisage commun une fois, autour de `EachWorld` :
+
+```tsx
+<Text as="p">
+  <EachWorld>{({ id }) => contents[id].intro}</EachWorld>
+</Text>;
+```
+
+`worlds.ts` contient l'identité visuelle fixe. Les textes sont dans
+`world-contents.ts` et passent en props depuis `page.tsx`.
+
+`WorldScript` applique le choix conservé dans `localStorage` avant le premier
+affichage. Il ajoute aussi une balise `theme-color` en tête de `<head>` : le
+navigateur retient la première, et celle de Next.js reste intacte pour
+l'hydratation.
+
+Le store Zustand `useWorldStore` change d'univers et fournit l'état accessible.
+Ne pas l'utiliser pour choisir une classe ou un contenu visible. Son middleware
+`persist` garde le choix dans `localStorage` pour la visite suivante. `WorldSync`
+le relit après l'hydratation, puis répercute chaque changement sur `data-world` et
+`theme-color`. Chaque onglet ouvert garde son univers.
+
+`WorldScript` lit la valeur écrite par `persist` : si son format change, adapter les
+deux. Une valeur inconnue est ignorée. Si le navigateur bloque le stockage, le choix
+reste actif sur la page.
+
+`themeColor` dans `site.ts` recopie la couleur `bg-background` de l'univers Code,
+car le manifeste et la balise `theme-color` de Next.js ne lisent pas le CSS. Les
+modifier ensemble.
 
 ## Couleurs
 
@@ -57,9 +91,9 @@ neutres sont légèrement teintés. Les neuf nuances de chaque nuancier
 vont de `100` à `900`. Les nuances supplémentaires servent aux surfaces,
 aux textes et aux filets.
 
-L'attribut `data-world` de `<html>` sélectionne les alias utilisés par les
-composants. Référencer une nuance avec `var()` et, pour la transparence,
-utiliser `--alpha()` sans recopier la valeur de la couleur.
+L'attribut `data-world` sélectionne les alias utilisés par les composants.
+Référencer une nuance avec `var()` et, pour la transparence, utiliser
+`--alpha()` sans recopier la valeur de la couleur.
 
 | Classe                       | Code               | IA                      | Web3               |
 | ---------------------------- | ------------------ | ----------------------- | ------------------ |
@@ -69,6 +103,22 @@ utiliser `--alpha()` sans recopier la valeur de la couleur.
 | `text-primary`, `bg-primary` | `orange-400`       | `violet-600`            | `emerald-300`      |
 | `text-on-primary`            | `background`       | `white`                 | `background`       |
 | `border-line`                | `white` à 18,039 % | `violet-850` à 26,667 % | `white` à 18,039 % |
+
+## Fonds
+
+Les fonds de `Backdrop` sont des classes `@utility` de `theme.css` :
+
+| Classe    | Rendu                              | Univers    |
+| --------- | ---------------------------------- | ---------- |
+| `bg-glow` | lueur de la primaire               | Code, Web3 |
+| `bg-halo` | halo blanc et voile de la primaire | IA         |
+| `bg-dots` | trame de points                    | Code, IA   |
+| `bg-grid` | grille                             | Web3       |
+
+Chacune regroupe l'image, sa couleur et, pour les motifs, la taille et le masque.
+Elle ne fixe pas l'univers : le composant choisit avec une variante, comme
+`bg-dots web3:bg-grid`. Déclarer toute nouvelle classe `bg-*` dans `clsxm`, qui
+la prendrait sinon pour une couleur de fond.
 
 ## Ombres
 
@@ -100,8 +150,8 @@ taille racine définie par le navigateur.
 
 Privilégier les échelles natives de Tailwind pour les tailles, les espacements
 et les largeurs. Choisir le palier le plus proche de la maquette. Réserver les
-valeurs entre crochets aux besoins sans équivalent, comme les motifs de fond,
-les masques SVG, la découpe du bouton Code ou `env(safe-area-inset-bottom)`.
+valeurs entre crochets aux besoins sans équivalent, comme les masques SVG,
+la découpe du bouton Code ou `env(safe-area-inset-bottom)`.
 
 Exprimer les tailles de texte en `rem`. Pour les grands titres, `text-10xl`
 (10 rem) et `text-11xl` (12 rem) prolongent l'échelle après `text-9xl`.
@@ -117,6 +167,9 @@ réserve une colonne. `aspect-square` conserve ses proportions.
 | Largeur minimale en rem | 30   | 40   | 48   | 64   | 80   | 96    | 120   | 160   |
 
 `theme.css` complète l'échelle native avec `xs`, `3xl` et `4xl`.
+
+Les échantillons de `theme-samples/` sont provisoires, en attendant les vraies
+pages. Ils mesurent les couleurs et les tailles affichées dans le navigateur.
 
 ## Contrôles
 

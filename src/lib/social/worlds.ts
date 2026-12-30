@@ -48,5 +48,3 @@ export const worlds = {
     scene: "Une main s’ouvre sous trois citadelles flottantes reliées par des chaînes.",
   },
 };
-
-export type CardWorld = keyof typeof worlds;

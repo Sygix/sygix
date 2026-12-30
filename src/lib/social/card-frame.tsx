@@ -1,8 +1,9 @@
+import type { WorldId } from "@config/worlds";
 import type { ReactNode } from "react";
-import { type CardWorld, worlds } from "./worlds";
+import { worlds } from "./worlds";
 
 type CardFrameProps = {
-  world: CardWorld;
+  world: WorldId;
   brand: string;
   engraving: string;
   mark: string;

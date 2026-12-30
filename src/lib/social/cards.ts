@@ -1,12 +1,13 @@
 import { site } from "@config/site";
-import { type CardWorld, worlds } from "./worlds";
+import type { WorldId } from "@config/worlds";
+import { worlds } from "./worlds";
 
 export const openGraph = { width: 1200, height: 630 };
 export const twitter = { width: 1200, height: 600 };
 
 export type CardSize = { width: number; height: number };
 
-type BaseCard = { world: CardWorld; brand: string; title: string };
+type BaseCard = { world: WorldId; brand: string; title: string };
 export type HomeCard = BaseCard & { kind: "home"; accent: string; role: string };
 export type ContentCard = BaseCard & { kind: "content"; summary: string };
 export type Card = HomeCard | ContentCard;

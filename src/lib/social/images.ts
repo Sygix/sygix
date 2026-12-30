@@ -1,7 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import type { WorldId } from "@config/worlds";
 import { getSharp } from "next/experimental/image-optimizer-transform";
-import { type CardWorld, worlds } from "./worlds";
+import { worlds } from "./worlds";
 
 const files = {
   code: {
@@ -23,7 +24,7 @@ async function toPng(source: Buffer, width: number, mirrored = false) {
   return `data:image/png;base64,${png.toString("base64")}`;
 }
 
-export async function cardImages(world: CardWorld) {
+export async function cardImages(world: WorldId) {
   const [engraving, mark] = await Promise.all([files[world].engraving(), files[world].mark()]);
   return {
     engraving: await toPng(engraving, 611, worlds[world].mirrored),
