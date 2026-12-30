@@ -3,6 +3,7 @@
 import { Button, Icon, RuleEnds, WorldOnly } from "@components/elements";
 import { type WorldId, worlds } from "@config/worlds";
 import { clsxm } from "@lib/clsxm";
+import { track } from "@lib/track";
 import { useWorldStore } from "@stores/world";
 import { ActiveMarker } from "./active-marker";
 
@@ -16,6 +17,12 @@ export function WorldSwitcher() {
   const world = useWorldStore((state) => state.world);
   const setWorld = useWorldStore((state) => state.setWorld);
 
+  function select(id: WorldId) {
+    if (id === world) return;
+    setWorld(id);
+    track("world-select", { world: id });
+  }
+
   return (
     <div className="relative border-t border-line pb-[env(safe-area-inset-bottom)] max-md:px-2">
       <RuleEnds edge="top" />
@@ -28,7 +35,7 @@ export function WorldSwitcher() {
             variant="secondary"
             key={id}
             aria-pressed={world === id}
-            onClick={() => setWorld(id)}
+            onClick={() => select(id)}
             className={clsxm(
               "relative text-sm text-secondary md:flex-1 md:text-lg",
               activeColors[id],

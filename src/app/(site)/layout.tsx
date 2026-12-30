@@ -1,13 +1,21 @@
 import { fonts } from "@assets/fonts";
 import favicon from "@assets/images/favicon.png";
-import { PlaceholderScript, SmoothScroll, WorldScript, WorldSync } from "@components";
+import {
+  AnalyticsScript,
+  ExternalLinks,
+  PlaceholderScript,
+  SmoothScroll,
+  WorldScript,
+  WorldSync,
+} from "@components";
 import { site } from "@config/site";
 import { version } from "@config/version";
+import { isIpfs } from "@lib/ipfs";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@assets/styles/theme.css";
 
-const basePath = process.env.IPFS_EXPORT === "1" ? (process.env.IPFS_BASE_PATH ?? "") : "";
+const basePath = isIpfs ? (process.env.IPFS_BASE_PATH ?? "") : "";
 
 export const metadata: Metadata = {
   metadataBase: site.url,
@@ -41,10 +49,12 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <head>
         <WorldScript />
         <PlaceholderScript />
+        <AnalyticsScript />
       </head>
       <body>
         <WorldSync />
         <SmoothScroll />
+        <ExternalLinks />
         {children}
       </body>
     </html>
