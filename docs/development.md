@@ -43,7 +43,7 @@ la compilation. Next.js l'intègre aux chemins des ressources.
 
 Les valeurs communes sont dans [`site.ts`](../src/app/%28site%29/site.ts).
 Le layout public définit `metadataBase`, le modèle de titre et les icônes.
-Chaque page définit sa propre URL canonique avec
+Chaque page définit sa propre URL canonique et ses cartes de partage avec
 l'[API Metadata de Next.js](https://nextjs.org/docs/app/api-reference/functions/generate-metadata).
 L'accueil fournit aussi les données structurées `WebSite` et `Person` en
 [JSON-LD](https://nextjs.org/docs/app/guides/json-ld).
@@ -54,7 +54,7 @@ contient donc une seule entrée.
 lire l'en-tête `X-Robots-Tag: noindex, nofollow` de `/admin` et `/api`.
 L'authentification de Payload reste responsable du contrôle d'accès.
 
-L'export IPFS conserve les URL publiques pour le référencement.
+L'export IPFS conserve les URL publiques pour le référencement et les cartes.
 Les chemins du [manifeste](../src/app/manifest.ts) sont relatifs pour que
 les icônes et le lancement fonctionnent aussi sous un préfixe. Les robots
 consultent `robots.txt` à la racine du domaine, même sous un préfixe.
@@ -64,7 +64,51 @@ consultent `robots.txt` à la racine du domaine, même sous un préfixe.
 1. Dans le `page.tsx`, exporter `pageMetadata({ path, type, title, description })`
    comme `metadata`, ou renvoyer le même résultat depuis `generateMetadata`
    pour une route paramétrée. Utiliser les mêmes données pour le contenu.
-2. Ajouter la page au [sitemap](../src/app/sitemap.ts).
+2. À côté de la page, créer `opengraph-image.tsx` (1200 × 630) et
+   `twitter-image.tsx` (1200 × 600) selon la
+   [convention de Next.js](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/opengraph-image).
+   Chaque fichier passe les données de la page à
+   [`renderCard`](../src/lib/social/render-card.tsx). Next.js ajoute
+   les balises avec l'URL absolue, le type, les dimensions et le texte alternatif.
+3. Ajouter la page au [sitemap](../src/app/sitemap.ts).
+
+`renderCard` reçoit une carte `home` (titre, partie accentuée, rôle) ou
+`content` (titre, résumé) et son univers : `code`, `ia` ou `web3`.
+[`worlds.ts`](../src/lib/social/worlds.ts) lui associe des couleurs, une
+lumière, une trame et une description de la gravure. IA place la gravure à gauche
+et la retourne. L'accueil reste en Code : les trois univers partagent son URL et un
+réseau social ne connaît pas le choix du visiteur.
+
+Aucun texte n'est incrusté dans une image. La taille du titre s'adapte à sa
+longueur, puis le texte est coupé par des points de suspension. `fit-text.ts`
+choisit cette taille avec des largeurs de caractères approchées, car
+`ImageResponse` n'ajuste pas le texte à son cadre.
+
+Sur une page sans paramètre, `generateImageMetadata` renvoie `cardMetadata` :
+l'image a un texte alternatif tiré de la carte et une extension, qui donne le bon
+type de fichier dans l'export statique. Sur une route
+paramétrée, l'export statique refuse `generateImageMetadata`. Exporter alors
+`alt`, `size`, `contentType` et `generateStaticParams` depuis le fichier
+d'image, qui est exporté sans extension.
+
+Le rendu fonctionne à la compilation et à la demande avec le runtime Node.js.
+Il utilise les TTF de Cormorant Garamond et DM Sans que Google Fonts sert hors
+des navigateurs, car le moteur ne lit pas le format WOFF2 de `next/font`. Next.js
+conserve ces fichiers dans `.next/cache`. Sans ce dossier, la première carte générée
+en production a besoin du réseau. Aucun fichier de police à versionner.
+
+Le moteur a d'autres limites, traitées dans `src/lib/social/` :
+
+- Il ne lit pas OKLCH. `colors.ts` choisit les tons de chaque univers, lit leur
+  valeur dans `theme.css` et la convertit en sRGB avec
+  [`oklch.ts`](../src/lib/oklch.ts). Un ton absent du thème arrête la génération.
+- Il ne décode pas le WebP. `images.ts` convertit les gravures et les emblèmes en PNG.
+- Écrire en entier les chemins lus par `colors.ts` et `images.ts`, pour que Next.js
+  ne joigne que ces fichiers à la route.
+- DM Sans n'a pas l'espace fine insécable. Le résumé la remplace par une espace
+  insécable.
+- Les images sont intégrées au PNG avec `<img>`, hors du navigateur.
+  `biome.json` désactive `noImgElement` pour `card-frame.tsx` seulement.
 
 ## Contrôles
 
@@ -77,8 +121,8 @@ consultent `robots.txt` à la racine du domaine, même sous un préfixe.
   que `out/` contient les ressources du site sans les routes Payload.
 - Après un changement des métadonnées, refaire l'export avec
   `IPFS_BASE_PATH=/ipns/example.org bun run build:ipfs`. Vérifier dans
-  `out/index.html` les liens vers les icônes et le manifeste, et la cohérence
-  de la canonique avec `out/sitemap.xml`.
+  `out/index.html` les liens vers les icônes et le manifeste, les URL
+  absolues des cartes et la cohérence de la canonique avec `out/sitemap.xml`.
   Relancer `bun run build:ipfs` pour revenir à un export sans préfixe.
 
 Les deux compilations nécessitent un accès réseau pour télécharger les

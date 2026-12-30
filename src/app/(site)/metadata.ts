@@ -17,6 +17,6 @@ export function pageMetadata({ path, type, title, description }: PageMetadata) {
     alternates: { canonical: url },
     robots: { index: true, follow: true, "max-image-preview": "large" },
     openGraph: { type, url, siteName: site.name, locale: site.locale, title, description },
-    twitter: { site: site.twitter, title, description },
+    twitter: { card: "summary_large_image", site: site.twitter, title, description },
   } satisfies Metadata;
 }

@@ -11,5 +11,11 @@
   },
   "formatter": { "enabled": true, "indentStyle": "space", "lineWidth": 100 },
   "linter": { "enabled": true, "rules": { "preset": "recommended" } },
+  "overrides": [
+    {
+      "includes": ["src/lib/social/card-frame.tsx"],
+      "linter": { "rules": { "performance": { "noImgElement": "off" } } }
+    }
+  ],
   "css": { "parser": { "tailwindDirectives": true } }
 }

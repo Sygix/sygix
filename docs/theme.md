@@ -44,7 +44,10 @@ police. Conserver les [licences](../public/licenses/).
 
 Ranger les images des composants dans `src/app/(site)/assets/images/`.
 Les icônes du manifeste et `favicon.ico` gardent des URL stables dans
-`public/`.
+`public/`. Les [cartes de partage](development.md#ajouter-une-page-ou-un-article)
+composent la gravure et l'emblème de leur univers avec les textes de la page.
+Le rendu produit un PNG de 1200 × 630 pour Open Graph et de 1200 × 600
+pour Twitter/X.
 
 ## Mise en page
 
