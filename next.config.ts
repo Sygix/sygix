@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 export default async function nextConfig(): Promise<NextConfig> {
   if (process.env.IPFS_EXPORT === "1") {
     return {
+      agentRules: false,
       output: "export",
       trailingSlash: true,
       images: { unoptimized: true },
@@ -14,6 +15,7 @@ export default async function nextConfig(): Promise<NextConfig> {
 
   const { withPayload } = await import("@payloadcms/next/withPayload");
   return withPayload({
+    agentRules: false,
     poweredByHeader: false,
     images: { formats: ["image/avif", "image/webp"], qualities: [75, 90] },
     async headers() {
